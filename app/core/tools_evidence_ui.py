@@ -23,5 +23,5 @@ def render_tools_evidence():
         st.link_button("Design Thinking e IBM Bob", "https://miro.com/app/board/uXjVEaX7uks=/")
         st.link_button("Reunión y seguimiento", "https://miro.com/app/board/uXjVEZJCyrI=/")
         st.caption("Enlaces verificados el 22/10/2026; su acceso depende de la sesión de Miro. El diseño puede incluir propuestas pendientes.")
-    st.caption("Git: snapshot local c5ba4ac; repositorio remoto y publicación pendientes de confirmación. VMware: comprobar las VM en su ventana; este panel no lee su estado en vivo.")
+    st.caption("Git: repositorio privado https://github.com/hardmastermag24/astrasec-ia; acceso del evaluador pendiente de coordinar. VMware: comprobar las VM en su ventana; este panel no lee su estado en vivo.")
 

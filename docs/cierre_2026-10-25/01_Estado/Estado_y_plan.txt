@@ -7,3 +7,5 @@ Desarrollo: IBM Bob con tres sesiones históricas; incrementos del flujo y conso
 Pendientes que requieren personas: decidir responsable, revisión humana real, prueba con usuarios, constancias, revisión editorial del video y envío.
 Propuesta de ejecución: 25/10 consolidación y repositorio; 26/10 revisión técnica y captura; 27/10 sesiones con usuarios; 28/10 ajustes según resultados; 29/10 ensayo y adjuntos; 30/10 checkpoint (fecha de materiales, confirmar formulario vigente). Final 29/11 según material; confirmar.
 No se modifican los originales de E ni versiones anteriores de entrega.
+
+Comprobación 25/10: 147 pruebas de la copia limpia aprobadas (140 existentes + 7 de métricas). Plantilla sin sesiones: métricas nulas y estado pendiente. Código subido a repositorio privado; acceso de evaluador aún pendiente.

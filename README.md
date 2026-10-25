@@ -28,7 +28,7 @@ El archivo .env.example es una plantilla. La copia de entrega no contiene .env, 
 
 ## Verificación y alcance del programa
 
-140 pruebas aprobadas en el proyecto activo y en la copia de código. Ejecutar python -m pytest -q. La evidencia de interfaz incluye guardado, reinicio, recuperación y descargas verificadas.
+147 pruebas aprobadas en el proyecto activo y en la copia de código. Ejecutar python -m pytest -q. La evidencia de interfaz incluye guardado, reinicio, recuperación y descargas verificadas.
 
 IBM Bob es obligatorio en el desarrollo del programa; watsonx es opcional según su guía. bob_sessions conserva tres capturas históricas. Este incremento se implementó con Codex; no se atribuye a Bob. Usar solo servicios habilitados, sin nuevas instancias ni ampliación IAM.
 
