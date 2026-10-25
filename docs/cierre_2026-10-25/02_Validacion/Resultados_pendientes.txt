@@ -1,0 +1,6 @@
+RESULTADOS DE USUARIOS
+No se han ejecutado sesiones reales ni entrevistas verificadas.
+Las hojas vacías son instrumentos, no evidencia de validación.
+No se declara ahorro, satisfacción, adopción, ROI o aprobación humana.
+Completar registro_tareas.csv y encuesta.csv solo durante sesiones consentidas.
+Guardar evidencias en esta carpeta sin datos identificables; conservar el original y registrar su SHA-256.

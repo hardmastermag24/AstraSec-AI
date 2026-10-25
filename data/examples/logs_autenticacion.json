@@ -1,0 +1,78 @@
+[
+  {
+    "timestamp": "2024-11-14T08:12:03Z",
+    "level": "WARNING",
+    "source": "auth_service",
+    "event": "login_failed",
+    "user": "admin",
+    "ip": "192.168.10.200",
+    "message": "Intento de autenticación fallido para el usuario 'admin'"
+  },
+  {
+    "timestamp": "2024-11-14T08:12:05Z",
+    "level": "WARNING",
+    "source": "auth_service",
+    "event": "login_failed",
+    "user": "admin",
+    "ip": "192.168.10.200",
+    "message": "Intento de autenticación fallido para el usuario 'admin'"
+  },
+  {
+    "timestamp": "2024-11-14T08:12:07Z",
+    "level": "WARNING",
+    "source": "auth_service",
+    "event": "login_failed",
+    "user": "admin",
+    "ip": "192.168.10.200",
+    "message": "Intento de autenticación fallido para el usuario 'admin'"
+  },
+  {
+    "timestamp": "2024-11-14T08:12:09Z",
+    "level": "WARNING",
+    "source": "auth_service",
+    "event": "login_failed",
+    "user": "administrator",
+    "ip": "192.168.10.200",
+    "message": "Intento de autenticación fallido para el usuario 'administrator'"
+  },
+  {
+    "timestamp": "2024-11-14T08:12:11Z",
+    "level": "WARNING",
+    "source": "auth_service",
+    "event": "login_failed",
+    "user": "root",
+    "ip": "192.168.10.200",
+    "message": "Intento de autenticación fallido para el usuario 'root'"
+  },
+  {
+    "timestamp": "2024-11-14T08:15:00Z",
+    "level": "INFO",
+    "source": "web_server",
+    "event": "request",
+    "method": "GET",
+    "path": "/admin/",
+    "status_code": 200,
+    "ip": "192.168.10.200",
+    "message": "Acceso a /admin/ sin autenticación previa registrado"
+  },
+  {
+    "timestamp": "2024-11-14T08:20:33Z",
+    "level": "ERROR",
+    "source": "web_server",
+    "event": "error",
+    "method": "GET",
+    "path": "/../../etc/passwd",
+    "status_code": 400,
+    "ip": "192.168.10.200",
+    "message": "Intento de path traversal bloqueado por el servidor"
+  },
+  {
+    "timestamp": "2024-11-14T09:00:00Z",
+    "level": "INFO",
+    "source": "auth_service",
+    "event": "login_success",
+    "user": "jlopez",
+    "ip": "192.168.10.15",
+    "message": "Autenticación exitosa para usuario 'jlopez'"
+  }
+]

@@ -1,0 +1,3 @@
+25/10/2026 - Consolidar demo guiada, evidencia Bob, SDK voz opcional y protocolos de validación. No modifica registros reales ni ejecuta VM.
+23/10/2026 - Panel herramientas y demo caso.
+22/10/2026 - Flujo PQC con revisión, guardado, recuperación y exportación.

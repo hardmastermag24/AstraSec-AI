@@ -1,0 +1,13 @@
+*
+!Dockerfile
+!deploy/
+!deploy/requirements.pilot.txt
+!app/
+!app/**
+!tools/
+!tools/**
+!agents/
+!agents/**
+**/__pycache__/
+**/*.bak
+**/*.pyc

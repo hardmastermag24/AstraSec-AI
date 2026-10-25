@@ -1,0 +1,8 @@
+SESIONES REALES DE BOB — CAPTURAS DEL 22/10/2026
+B01_revision_PQC_resumen.png — revisión PQC e inventario — Task Id 04df5c35750458e691b6e49f80f78738 — 5.96 Bobcoins mostrados.
+B02_continuidad_resumen.png — continuidad del proyecto — Task Id b483957619804134be9133f586530e3b — 4.85 Bobcoins mostrados.
+B03_prototipo_inicial_resumen.png — tarea inicial del prototipo — Task Id 0422c8c453603c239403cd3f7a4637e2 — 10.96 Bobcoins mostrados.
+Los consumos son valores del resumen de cada tarea; no son el saldo disponible ni una auditoría global.
+La interfaz conserva referencias históricas a E. La copia de trabajo actual se encuentra en D:\Proyectos-Espejo\AstraSec IA.
+Algunas tareas incluyen intentos, bloqueos o pendientes. Estas capturas acreditan uso y consumo, no la ejecución satisfactoria de cada instrucción de la conversación.
+La adaptación del alcance del laboratorio y el empaquetado posteriores los realizó Codex; no se presentan como trabajo de Bob.

@@ -1,0 +1,7 @@
+ACCESO DEL EVALUADOR
+Repositorio privado: https://github.com/hardmastermag24/astrasec-ia
+No se han invitado colaboradores ni cambiado permisos. Confirmar el mecanismo requerido por el programa para acceso a código.
+Prototipo local: http://127.0.0.1:8502/ solo funciona en la laptop; no es enlace remoto.
+Alternativa inmediata: compartir Demo_Caso_AstraSec_Ubuntu.html, que contiene las capturas y funciona sin servicios externos. Es una demo guiada, no sustituye un prototipo remoto interactivo.
+Reproducción de código: Python 3.14, entorno virtual, requirements.txt y comando streamlit del README. Modo demo evita llamadas reales; credenciales no incluidas. No se ha validado instalación limpia en una segunda laptop.
+Para alojamiento: revisar autenticación, secretos, archivos privados y servicios habilitados antes de exponer el prototipo; no abrir el servidor local a Internet automáticamente.

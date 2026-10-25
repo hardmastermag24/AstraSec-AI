@@ -1,0 +1,49 @@
+# AstraSec IA
+
+Piloto local para revisar capacidades criptográficas de laboratorios autorizados y preparar un expediente con fuentes, límites y revisión del responsable. Estado consolidado del 25 de octubre de 2026.
+
+## Flujo PQC vigente
+
+En Agente > Criptografía poscuántica: verificar captura, vincular un plan IBM válido, registrar revisión, guardar y descargar el expediente. En Reportes se recupera el mismo caso después de reiniciar.
+
+- La captura se valida contra su manifiesto. Los archivos fallidos no producen hallazgos.
+- El plan IBM debe coincidir por hash y por sus fuentes exactas. El plan archivado se reutiliza sin nueva llamada.
+- Los ensayos técnicos mantienen revisión humana pendiente. Un plan distinto invalida la decisión previa.
+- SQLite privado conserva revisiones y control de conflictos; el ZIP incluye PDF, Markdown, JSON, traza, recibo y manifiesto SHA-256.
+- El agente no ejecuta comandos, cambios de VM ni remediaciones. Capacidad declarada no demuestra uso ni certifica seguridad PQC.
+
+Consulta [la guía del flujo](docs/FLUJO_PQC_IMPLEMENTADO.txt). Otros documentos con aviso de antecedentes conservan el diseño histórico.
+
+## Ejecutar localmente
+
+Validado en Windows con Python 3.14. Usar un entorno virtual y las dependencias de requirements.txt. No se validó una instalación limpia en otro equipo.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app/main.py --server.address 127.0.0.1 --server.port 8502
+```
+
+El archivo .env.example es una plantilla. La copia de entrega no contiene .env, SQLite privado ni capturas reales brutas. En modo demo no se realizan llamadas reales. Orchestrate requiere configuración autorizada y una captura/plan propios para reproducir el flujo real; no se incluyen credenciales.
+
+## Verificación y alcance del programa
+
+140 pruebas aprobadas en el proyecto activo y en la copia de código. Ejecutar python -m pytest -q. La evidencia de interfaz incluye guardado, reinicio, recuperación y descargas verificadas.
+
+IBM Bob es obligatorio en el desarrollo del programa; watsonx es opcional según su guía. bob_sessions conserva tres capturas históricas. Este incremento se implementó con Codex; no se atribuye a Bob. Usar solo servicios habilitados, sin nuevas instancias ni ampliación IAM.
+
+Pendientes: revisión humana real, evaluación con usuarios, métricas de utilidad, constancias, video final y acceso del evaluador al prototipo y código. Repositorio privado: https://github.com/hardmastermag24/astrasec-ia. El acceso del evaluador todavía debe coordinarse.
+
+## Demo y validación
+
+La navegación Demo de un caso recorre seis pantallas documentadas con entrada, acción, resultado y guion. No ejecuta el caso de nuevo. Configuración conserva evidencias reales de Bob y enlaces Miro.
+
+Instrumentos de prueba, revisión técnica y textos de entrega: docs/cierre_2026-10-25. Las hojas vacías no son resultados de usuarios. La revisión real permanece pendiente.
+
+## Reproducir sin servicios externos
+
+Copiar .env.example a .env y establecer AI_PROVIDER=demo; nunca copiar credenciales de otra persona. Ejecutar pytest antes de iniciar Streamlit. Las capturas brutas y bases de casos no están incluidas; el recorrido guiado sí dispone de capturas conservadas. No se ha comprobado instalación limpia en otro equipo.
+
+## Autoría y distribución
+
+Código consolidado con asistencia de Codex; uso histórico de IBM Bob documentado por separado. Repositorio privado, sin licencia de distribución pública asignada. El material oficial del programa no se incluye como fuente redistribuible.

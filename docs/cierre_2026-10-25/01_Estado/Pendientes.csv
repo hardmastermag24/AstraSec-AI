@@ -1,0 +1,11 @@
+﻿id,actividad,estado,responsable_propuesto,referencia
+P01,Revisión humana real,Pendiente,Responsable técnico,03_Revision_tecnica/Checklist_del_responsable.txt
+P02,Recaptura archivo fallido,Pendiente,Responsable VM,03_Revision_tecnica/Recaptura_y_limites.txt
+P03,Validación con usuarios,Instrumentos preparados; sesiones pendientes,Equipo,02_Validacion/Protocolo_de_prueba.txt
+P04,Métricas de utilidad,Plantillas vacías,Equipo,02_Validacion/registro_tareas.csv
+P05,Constancias,Pendiente de cada integrante,Cada integrante,04_Entrega_IBM/Control_de_constancias.txt
+P06,Video 3 minutos,Borrador en preparación,Equipo,05_Video
+P07,Acceso evaluador,Repositorio privado creado; acceso pendiente,Titular,04_Entrega_IBM/Acceso_del_evaluador.txt
+P08,Código y pruebas,Actualizar y verificar,Codex,07_Codigo
+P09,Audio íntegro de grabaciones,Pendiente; revisión previa por muestras,Equipo,Recursos_del_programa
+P10,Confirmar formulario y fechas,Pendiente,Equipo,30/10 checkpoint y 29/11 final según materiales

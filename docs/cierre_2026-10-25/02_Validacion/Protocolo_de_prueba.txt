@@ -1,0 +1,16 @@
+PROTOCOLO DE VALIDACIÓN CON USUARIOS - LISTO PARA APLICAR, SIN RESULTADOS
+Objetivo: comprobar si un analista puede relacionar una recomendación con su evidencia y recuperar un expediente sin interpretar capacidades como vulnerabilidades o certificación.
+Perfil objetivo: analista de seguridad o administrador de sistemas que revisa evidencia criptográfica. Reclutar 3 participantes como exploración inicial; no es muestra representativa.
+Duración propuesta: 20 minutos por participante. Usar identificadores U01/U02/U03, sin nombres ni datos de producción.
+Consentimiento verbal propuesto: 'Evaluaremos el prototipo, no tu desempeño. ¿Aceptas que registremos tiempos, errores y comentarios de esta prueba sin datos identificables? Puedes detenerla.' Si no acepta, no registrar.
+Antes: guardar versión del código, entorno, fecha y facilitador. Usar el caso documentado o datos sintéticos. No enviar archivos a IBM durante la prueba.
+T1 - Identifica la captura y explica qué significa el conteo de 101. Éxito: distingue capacidad, vulnerabilidad y uso activo.
+T2 - Encuentra una recomendación y su fuente. Éxito: identifica E1, E2 o E102 y el archivo correspondiente sin ayuda.
+T3 - Explica el estado de revisión. Éxito: reconoce ensayo técnico y revisión humana pendiente. NO solicitar una aprobación real para cumplir una tarea.
+T4 - Recupera el expediente guardado desde Reportes. Éxito: UUID y revisión coinciden.
+T5 - Descarga y localiza el PDF. Éxito: abre el reporte correcto y reconoce una limitación.
+Por tarea: tiempo en segundos, éxito completo/parcial/fallo, número de ayudas, errores, observación y ruta de evidencia. Si no termina: registrar tiempo observado y fallo; no inventar duración final.
+Preguntas finales: ¿Qué problema resolvería en tu trabajo? ¿Qué no confiarías a la herramienta? ¿Qué dato faltó? Claridad del resultado de 1 a 5 y confianza de 1 a 5 (no mezclar escalas).
+Umbrales propuestos antes de medir: 80% de tareas completadas sin ayuda; 100% reconoce revisión pendiente y evita afirmar certificación; mediana de claridad >=4/5. Con tres usuarios, informar numerador/denominador y casos, no generalizar.
+Comparación manual opcional: otro conjunto equivalente, mismo objetivo y orden alternado. Ahorro=(tiempo_manual-tiempo_prototipo)/tiempo_manual*100. Solo calcular con pares válidos; no atribuir causalidad a una muestra pequeña.
+Cierre: priorizar errores de interpretación antes que estética; documentar ajuste, responsable, fecha y nueva comprobación.

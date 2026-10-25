@@ -1,0 +1,13 @@
+2024-11-14 08:12:03 [WARNING] auth_service: login_failed user=admin ip=192.168.10.200
+2024-11-14 08:12:05 [WARNING] auth_service: login_failed user=admin ip=192.168.10.200
+2024-11-14 08:12:07 [WARNING] auth_service: login_failed user=admin ip=192.168.10.200
+2024-11-14 08:12:09 [WARNING] auth_service: login_failed user=administrator ip=192.168.10.200
+2024-11-14 08:12:11 [WARNING] auth_service: login_failed user=root ip=192.168.10.200
+2024-11-14 08:15:00 [INFO]    web_server: GET /admin/ 200 ip=192.168.10.200
+2024-11-14 08:20:33 [ERROR]   web_server: GET /../../etc/passwd 400 ip=192.168.10.200 [BLOCKED]
+2024-11-14 09:00:00 [INFO]    auth_service: login_success user=jlopez ip=192.168.10.15
+2024-11-14 10:05:22 [INFO]    web_server: GET /index.html 200 ip=192.168.10.15
+2024-11-14 10:06:01 [INFO]    web_server: POST /api/upload 201 ip=192.168.10.15
+2024-11-14 11:30:00 [WARNING] firewall: outbound_blocked dst=203.0.113.45:4444 proto=TCP
+2024-11-14 11:30:05 [WARNING] firewall: outbound_blocked dst=203.0.113.45:4444 proto=TCP
+2024-11-14 11:30:10 [WARNING] firewall: outbound_blocked dst=203.0.113.45:4444 proto=TCP

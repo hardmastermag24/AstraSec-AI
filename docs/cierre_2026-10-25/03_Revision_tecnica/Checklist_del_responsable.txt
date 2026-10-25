@@ -1,0 +1,13 @@
+REVISIÓN HUMANA DEL CASO - PENDIENTE
+UUID: 6c06775a-ed05-4bd4-9a6a-cf2b6de99aa7. Revisión actual: 1, ensayo técnico.
+Responsable: POR ASIGNAR. Fecha de revisión: SIN REGISTRAR. Decisión: SIN REGISTRAR.
+[ ] Confirmar autorización para inspeccionar Ubuntu y alcance de red.
+[ ] Abrir captura CRIPTO_ASTRA-UBUNTU_20261021T051046131592Z y revisar manifiesto.
+[ ] Contrastar las tres recomendaciones con E1 openssl_kem, E2 openssl_signatures y E102 paquetes_cripto.
+[ ] Documentar política/configuración antes de afirmar uso activo.
+[ ] Repetir únicamente la recolección fallida con el procedimiento revisado.
+[ ] Conservar nuevos archivos, códigos de salida y hashes, sin sobrescribir evidencia anterior.
+[ ] Si cambia el resumen o plan, volver a validar y revisar antes de registrar decisión.
+[ ] En Agente > revisión: seleccionar Revisión humana, introducir responsable, decisión y justificación y confirmar contraste de fuentes.
+[ ] Guardar nueva revisión y recuperar desde Reportes; comprobar UUID, versión, recibo y descargas.
+La revisión registrada es una declaración del operador; no es firma autenticada ni certificación PQC.

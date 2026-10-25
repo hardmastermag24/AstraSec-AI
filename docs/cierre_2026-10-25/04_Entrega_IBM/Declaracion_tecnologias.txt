@@ -1,0 +1,10 @@
+DECLARACIÓN DE TECNOLOGÍAS - 25/10/2026
+IBM Bob: desarrollo asistido documentado en tres capturas de sesiones del 22/10. No se atribuyen a Bob los cambios posteriores hechos con Codex.
+Codex: implementación del expediente PQC, controles, demostraciones y consolidación de entrega.
+IBM watsonx Orchestrate: plan de recomendaciones archivado vinculado a captura; prueba sintética de conexión OK el 23/10. No ejecuta acciones en VM.
+IBM COS y Cloudant: pruebas sintéticas de persistencia comprobadas el 23/10.
+IBM Text to Speech / Speech to Text: prueba sintética de audio/transcripción el 23/10.
+Python, Streamlit, SQLite, SHA-256, ReportLab, Git, VMware y Ubuntu/Kali: plataforma, persistencia, integridad, reportes, control de versiones y laboratorio.
+Miro: diseño, arquitectura y planeación; no implica que toda propuesta esté implementada.
+Runtime, Studio y Governance: no son dependencias obligatorias del piloto; restricciones conservadas. Sin nuevas instancias ni cambios IAM.
+No se utilizaron resultados sintéticos como aprobación humana o evidencia de entrevistas. La demo guiada reproduce capturas; no es una nueva ejecución del caso.

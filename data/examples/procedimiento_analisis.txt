@@ -1,0 +1,40 @@
+Laboratorio de Análisis: Lab-Web-2024
+Fecha de análisis: 2024-11-15
+Analista: Ana García
+
+=== RESUMEN DE ACTIVIDAD ===
+
+Este documento contiene los procedimientos y observaciones del análisis de seguridad
+realizado sobre la aplicación web interna de la organización ficticia "CorpDemo S.A."
+
+=== ALCANCE ===
+
+- Servidor web: app01.corpdemo.internal (192.168.10.50)
+- Puerto expuesto: 8080/TCP
+- Período analizado: 2024-11-10 al 2024-11-15
+
+=== PROCEDIMIENTOS APLICADOS ===
+
+1. Revisión de configuración del servidor web (Apache 2.4)
+2. Análisis de logs de acceso del período
+3. Revisión de políticas de autenticación documentadas
+
+=== OBSERVACIONES ===
+
+Durante la revisión de la documentación de configuración se identificaron los siguientes
+puntos de interés:
+
+a) La política de contraseñas no requiere longitud mínima de 12 caracteres.
+b) El encabezado HTTP "X-Frame-Options" no está configurado en las respuestas.
+c) Los logs muestran que el directorio /admin/ es accesible sin autenticación previa.
+
+=== RECOMENDACIONES PRELIMINARES ===
+
+- Actualizar la política de contraseñas a mínimo 12 caracteres con complejidad.
+- Agregar encabezados de seguridad HTTP (X-Frame-Options, Content-Security-Policy).
+- Restringir el acceso al directorio /admin/ con autenticación robusta.
+
+=== LIMITACIONES ===
+
+Este análisis se basó únicamente en revisión de documentación y logs.
+No se realizaron pruebas de penetración activas.

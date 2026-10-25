@@ -1,0 +1,7 @@
+PLAN DE RECAPTURA - PREPARADO, NO EJECUTADO
+Problema observado: paquetes_cripto.txt tiene exit_code=1. La falla no demuestra ausencia de un algoritmo.
+Antes de actuar, el responsable revisará tools/collect_crypto.py y tools/collect_config_review.py. Confirmar intérprete, privilegios estrictamente necesarios, rutas y sistema de paquetes.
+Obtener primero stderr y comando exacto fallido desde evidencia privada; no divulgarlo sin revisión. No lanzar instalación, escaneo, cambios de configuración o remediación para sustituir evidencia.
+Crear una captura nueva con timestamp y manifiesto; no alterar el archivo anterior. Comprobar contenido, returncode y truncado. Reverificar la captura en la aplicación.
+Si faltan paquetes o permisos, registrar la limitación y elegir evidencia autorizada equivalente; no ampliar IAM ni exponer VM.
+No se ejecutaron comandos en Ubuntu/Kali durante esta consolidación.

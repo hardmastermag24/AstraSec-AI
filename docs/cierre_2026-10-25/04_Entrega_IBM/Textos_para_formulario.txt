@@ -1,0 +1,11 @@
+ASTRASEC IA - TEXTOS REVISABLES PARA EL CHECKPOINT
+RETO PROPIO
+Los equipos técnicos necesitan organizar evidencias criptográficas y distinguir las capacidades declaradas por un sistema de su uso real. AstraSec IA propone un flujo que vincula recomendaciones de IA con fuentes verificables y conserva la revisión y el reporte para preparar una transición PQC informada.
+IDEA Y DESCRIPCIÓN
+AstraSec IA es un prototipo local dirigido a analistas de seguridad y administradores de sistemas. Permite verificar archivos de una captura autorizada, revisar sus límites, vincular un plan IBM con el mismo resumen y sus fuentes, registrar la decisión del responsable y conservar el expediente por versiones. Desde Reportes se recupera el caso y se descarga un PDF o ZIP con datos, traza, recibo y hashes. El caso Ubuntu demuestra continuidad técnica de principio a fin. Una capacidad listada no prueba uso activo y la herramienta no ejecuta remediación ni certifica resistencia cuántica. La validación con usuarios y la revisión humana del caso están pendientes.
+PROPUESTA DE VALOR
+Para analistas de seguridad y administradores que necesitan revisar evidencias criptográficas dispersas, AstraSec IA ofrece un expediente trazable que relaciona recomendaciones, fuentes, límites y decisiones, facilitando su revisión y comunicación. La reducción de tiempo y la utilidad todavía deben medirse con usuarios.
+JUSTIFICACIÓN DE IA
+La IA se utiliza para interpretar un resumen minimizado y proponer pasos de revisión contextualizados con fuentes. Las comprobaciones deterministas de integridad, vinculación, persistencia y exportación se realizan con código local. El flujo actual no demuestra delegación ni ejecución autónoma de herramientas por IBM. IBM Bob se utiliza como apoyo de desarrollo documentado por sesiones; los incrementos posteriores se hicieron con Codex y se declaran por separado. Se emplean únicamente los servicios habilitados por el laboratorio.
+NOTAS PARA COACH
+Solicitamos retroalimentación sobre el usuario objetivo, criterios de utilidad y suficiencia de la evidencia. El laboratorio restringe servicios e IAM; el flujo funciona localmente con plan archivado y las integraciones opcionales disponibles. No se ha enviado este formulario. Ajustar al límite de caracteres de cada campo antes de enviar.

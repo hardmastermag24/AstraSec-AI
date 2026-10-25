@@ -1,0 +1,63 @@
+Flujo PQC implementado en AstraSec IA
+Estado del incremento
+La plataforma ahora conserva un expediente PQC de principio a fin con captura, resumen, plan IBM, revisión declarada, guardado y reporte integrado. El recorrido se probó con la captura real previamente obtenida y el plan archivado. No hubo nueva consulta IBM ni cambios en las VM.
+
+Resultado comprobado
+La suite completa pasa 140 pruebas, incluidas 19 nuevas de vinculación, minimización, revisión, integridad, conflictos y exportación. Se descargaron el ZIP y el PDF reales desde la interfaz y se comprobó recuperación tras reiniciar.
+
+Caso utilizado
+6c06775a-ed05-4bd4-9a6a-cf2b6de99aa7 · CRIPTO_ASTRA-UBUNTU_20261021T051046131592Z · revisión 1. La revisión guardada es un ensayo técnico asistido; la revisión humana del responsable permanece pendiente.
+
+Correspondencia con IBM
+El flujo aplica la sesión técnica 2: tarea completa, fuentes observables, errores, límites y supervisión. La guía general establece Bob obligatorio y watsonx opcional. Esta mejora la realizó Codex; las tres sesiones históricas de Bob permanecen como evidencia de desarrollo, sin atribuirles este cambio.
+
+Uso de la plataforma
+Verificar captura
+Agente > Criptografía poscuántica. Seleccionar la captura y pulsar Verificar captura y generar revisión local. Un cambio de selección obliga a verificar de nuevo.
+
+Vincular el plan
+El expediente acepta solo un plan real con el mismo hash y exactamente las mismas fuentes del resumen. Reutiliza el archivado sin llamar a IBM. Un plan distinto invalida la revisión anterior.
+
+Revisar fuentes y errores
+Ver E1, E2 y E102. El archivo de paquetes fallido queda excluido. Las 101 observaciones son capacidades y no vulnerabilidades ni uso efectivo.
+
+Registrar revisión
+Elegir revisión humana o ensayo técnico; indicar responsable, decisión y justificación y confirmar revisión de fuentes. Los campos vacíos bloquean el registro. El ensayo técnico no habilita estado de revisión humana.
+
+Guardar expediente
+Pulsar Guardar expediente PQC en este equipo. Se crea una revisión en SQLite privado con control de conflictos y auditoría local. La descarga solo corresponde a la versión guardada.
+
+Recuperar y exportar
+En Reportes, elegir expediente y Abrir reporte PQC guardado. Se comprueba de nuevo la captura y se habilitan PDF, Markdown y ZIP del mismo caso.
+
+Datos y comprobaciones del expediente
+Entradas
+Carpeta CRIPTO con manifiesto y 12 TXT; revisión local con calidad de archivos y observaciones. El resumen IBM contiene identificador de fuente, archivo y algoritmos o fallo de recolección; omite texto bruto de las observaciones.
+
+Vinculación
+La captura conserva su hash de manifiesto y el resumen su hash compatible con el plan histórico. Se valida sintético=false, proveedor IBM, acciones acotadas y fuentes exactas. No se acepta un plan de otro contenido.
+
+Persistencia
+data/private/pqc_cases.sqlite3 usa CaseStore con revisiones, conflictos y auditoría local. Se mantiene separado de cases.sqlite3 para no sobrescribir los casos generales. Recuperar exige la misma captura vigente.
+
+Paquete descargable
+ZIP: expediente.json, reporte.pdf, reporte.md, traza.json, recibo_guardado.json, LEER_PRIMERO.txt y SHA256.json. Cada componente tiene hash, salvo el propio manifiesto. El paquete omite logs brutos y credenciales.
+
+Responsabilidad
+La revisión humana es una declaración del operador local y no una firma ni autenticación de identidad. Las recomendaciones nunca se ejecutan. La auditoría y los hashes verifican consistencia local, sin certificación externa.
+
+Demostración y pendientes de entrega
+Guion de tres minutos
+0:00–0:25: usuario, problema y captura autorizada. 0:25–1:05: verificación y distinción entre capacidad y uso. 1:05–1:40: plan archivado, hash y tres fuentes. 1:40–2:10: error de captura y revisión. 2:10–2:45: guardar, recuperar en Reportes y descargar. 2:45–3:00: límites y siguiente revisión humana.
+
+Pruebas realizadas
+140 pruebas aprobadas en la ejecución final; XML conservado. Navegador: verificación de captura; bloqueo de revisión incompleta; registro como ensayo técnico; guardado revisión 1; reinicio; recuperación desde Reportes; descarga ZIP y PDF. Seis capturas conservadas.
+
+Lo que falta fuera del incremento
+Revisión humana real, evaluación semántica y prueba de valor con usuarios, constancias de formación, grabación del video final de 3 minutos y acceso de evaluadores al prototipo/código. No se declara una herramienta ejecutada por el agente IBM ni delegación multiagente.
+
+Recursos y fechas
+Checkpoint: 30 de octubre según apertura p.14, sesión 1 diap.35 y sesión 2 p.30. Final: 29 de noviembre según apertura p.14. Confirmar el formulario vigente antes del envío. Originales E y entregas anteriores conservados.
+
+Fuentes del programa
+Guía Bobcoins pp.2,5,12,28–29,31; sesión técnica 2 pp.15–16,24,26–29; sesión técnica 1 diap.16,28–29,33. Recursos copiados a D:\Proyecto IBM\Recursos_del_programa.

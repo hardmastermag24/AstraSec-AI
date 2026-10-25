@@ -1,0 +1,9 @@
+ASTRASEC IA - ESTADO AL 25/10/2026
+Etapa: prototipo funcional con validación técnica; validación humana y con usuarios pendientes.
+Flujo probado: captura -> plan IBM ligado por fuentes/hash -> revisión -> persistencia por revisión -> recuperación -> PDF/ZIP.
+La captura real tiene 12 TXT, 101 observaciones de capacidades y un archivo excluido por comando fallido. No equivale a 101 vulnerabilidades.
+Últimas comprobaciones externas: 23/10/2026 Orchestrate OK, Cloudant y COS lectura/escritura sintética, TTS/STT. No representan disponibilidad actual.
+Desarrollo: IBM Bob con tres sesiones históricas; incrementos del flujo y consolidación realizados con Codex. No se afirma ejecución de herramientas delegadas por el agente IBM.
+Pendientes que requieren personas: decidir responsable, revisión humana real, prueba con usuarios, constancias, revisión editorial del video y envío.
+Propuesta de ejecución: 25/10 consolidación y repositorio; 26/10 revisión técnica y captura; 27/10 sesiones con usuarios; 28/10 ajustes según resultados; 29/10 ensayo y adjuntos; 30/10 checkpoint (fecha de materiales, confirmar formulario vigente). Final 29/11 según material; confirmar.
+No se modifican los originales de E ni versiones anteriores de entrega.
