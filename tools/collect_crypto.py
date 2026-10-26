@@ -1,6 +1,6 @@
 """Read-only crypto capabilities collector for the two AstraSec Linux guests."""
 from pathlib import Path
-import argparse, datetime, hashlib, io, json, subprocess, sys, tempfile, urllib.request, zipfile
+import argparse, datetime, hashlib, io, json, re, subprocess, sys, tempfile, urllib.request, zipfile
 
 COMMANDS = {
  'openssl_version.txt':['openssl','version','-a'],
@@ -8,7 +8,7 @@ COMMANDS = {
  'openssl_kem.txt':['openssl','list','-kem-algorithms'],
  'openssl_signatures.txt':['openssl','list','-signature-algorithms'],
  'openssl_ciphers.txt':['openssl','ciphers','-v','ALL:eNULL'],
- 'paquetes_cripto.txt':['dpkg-query','-W','-f=${binary:Package}\t${Version}\t${db:Status-Status}\n','openssl','libssl3','libssl3t64','gnupg','liboqs0','openssh-client','openssh-server'],
+ 'paquetes_cripto.txt':[sys.executable,str(Path(__file__).resolve()),'--installed-packages'],
  'ssh_kex.txt':['ssh','-Q','kex'],
  'ssh_keys.txt':['ssh','-Q','key'],
  'ssh_ciphers.txt':['ssh','-Q','cipher'],
@@ -34,6 +34,22 @@ def capture_command(args):
     if diagnostic:body+=b'\n--- diagnostics (not evidence of capability) ---\n'+diagnostic
     if status<0:body+=f'\nCapture unavailable; status={status}\n'.encode()
     return body,status,truncated
+
+
+def installed_package_rows(text):
+    """Filter a successful complete dpkg inventory; not a search for absent packages."""
+    pattern=r'^(openssl|libssl[^\t]*|gnupg|liboqs[^\t]*|openssh-client|openssh-server)\t'
+    return [line for line in text.splitlines() if re.match(pattern,line) and line.endswith('\tinstalled')]
+
+
+def installed_packages():
+    body,status,truncated=capture_command(['dpkg-query','-W','-f=${binary:Package}\t${Version}\t${db:Status-Status}\n'])
+    if status!=0 or truncated:
+        sys.stdout.buffer.write(body)
+        return 1
+    rows=installed_package_rows(body.decode('utf-8',errors='replace'))
+    sys.stdout.write('\n'.join(rows)+'\n')
+    return 0
 
 
 def collect(vm,base=None):
@@ -64,6 +80,8 @@ def transfer(folder):
 
 
 def main():
+    if sys.argv[1:]==['--installed-packages']:
+        raise SystemExit(installed_packages())
     parser=argparse.ArgumentParser(description='Inventario de capacidades criptográficas local, sin sudo ni instalaciones.')
     parser.add_argument('--vm',required=True,choices=['ASTRA-UBUNTU','ASTRA-KALI'])
     args=parser.parse_args()

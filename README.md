@@ -28,7 +28,7 @@ El archivo .env.example es una plantilla. La copia de entrega no contiene .env, 
 
 ## Verificación y alcance del programa
 
-147 pruebas aprobadas en el proyecto activo y en la copia de código. Ejecutar python -m pytest -q. La evidencia de interfaz incluye guardado, reinicio, recuperación y descargas verificadas.
+152 pruebas aprobadas en el proyecto activo y en la copia de código. Ejecutar python -m pytest -q. La evidencia de interfaz incluye guardado, reinicio, recuperación y descargas verificadas.
 
 IBM Bob es obligatorio en el desarrollo del programa; watsonx es opcional según su guía. bob_sessions conserva tres capturas históricas. Este incremento se implementó con Codex; no se atribuye a Bob. Usar solo servicios habilitados, sin nuevas instancias ni ampliación IAM.
 
@@ -47,3 +47,7 @@ Copiar .env.example a .env y establecer AI_PROVIDER=demo; nunca copiar credencia
 ## Autoría y distribución
 
 Código consolidado con asistencia de Codex; uso histórico de IBM Bob documentado por separado. Repositorio privado, sin licencia de distribución pública asignada. El material oficial del programa no se incluye como fuente redistribuible.
+
+## Corrección de consulta del 25/10/2026
+
+El recolector consulta el inventario completo de dpkg y filtra registros instalados tras validar salida y truncado. Cinco pruebas nuevas cubren la corrección. La recaptura real sigue pendiente de ejecución manual en Ubuntu; no se sobrescribe la evidencia anterior. Nueva revisión conceptual Bob conservada como B04 en la copia Git.

@@ -18,6 +18,16 @@ def render_tools_evidence():
             if p.is_file(): st.image(str(p),caption=label)
             else: st.warning("Evidencia no encontrada: "+name)
         st.caption("Las referencias a E corresponden al historial. La copia activa está en D. No se enviaron nuevas tareas a Bob desde este panel.")
+    with st.expander("IBM · comprobaciones nuevas del 25 de octubre", expanded=True):
+        import json
+        path=root/"data/private/comprobaciones_20261025.json"
+        if path.is_file():
+            st.dataframe(json.loads(path.read_text(encoding="utf-8")),hide_index=True)
+        st.caption("Resultados de ejecuciones fechadas. No son monitoreo continuo; no se realizan llamadas al abrir esta pantalla.")
+        bob=root/"docs/evidencias_bob/B04_revision_conceptual_20261025.png"
+        if bob.is_file():
+            st.image(str(bob),caption="Nueva revisión conceptual con IBM Bob. No acredita ejecución de recaptura.")
+        st.caption("La corrección tiene cinco pruebas nuevas; 152 pruebas totales aprobaron. La recaptura en Ubuntu permanece pendiente hasta recibir sus archivos.")
     with st.expander("Miro · arquitectura y planeación"):
         st.link_button("Proyecto y arquitectura", "https://miro.com/app/board/uXjVEZulUp0=/")
         st.link_button("Design Thinking e IBM Bob", "https://miro.com/app/board/uXjVEaX7uks=/")

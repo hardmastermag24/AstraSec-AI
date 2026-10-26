@@ -1,0 +1,5 @@
+CORRECCIÓN DEL RECOLECTOR - 25/10/2026
+Consulta de paquetes corregida: inventario completo, validación de salida y truncado, filtro de registros instalados. Cinco pruebas nuevas. Suite:152 aprobadas.
+Recaptura real de Ubuntu: pendiente del paso manual y de recibir el archivo. Evidencia anterior preservada; no se marca como actualizada.
+Comprobaciones nuevas Orchestrate/Cloudant/COS/TTS-STT: sintéticas con recibos locales. Bob realizó revisión conceptual nueva; no ejecución de VM. No se incluyen credenciales ni logs privados.
+La narración preliminar usa voz LOCAL Sabina es-MX. El envío del guion a IBM TTS requiere autorización específica; no se envió.

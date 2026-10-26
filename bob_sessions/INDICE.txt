@@ -6,3 +6,5 @@ Los consumos son valores del resumen de cada tarea; no son el saldo disponible n
 La interfaz conserva referencias históricas a E. La copia de trabajo actual se encuentra en D:\Proyectos-Espejo\AstraSec IA.
 Algunas tareas incluyen intentos, bloqueos o pendientes. Estas capturas acreditan uso y consumo, no la ejecución satisfactoria de cada instrucción de la conversación.
 La adaptación del alcance del laboratorio y el empaquetado posteriores los realizó Codex; no se presentan como trabajo de Bob.
+
+25/10/2026 B04_revision_conceptual_20261025.png: nueva revisión conceptual de la descripción de la corrección dpkg. No ejecutó recaptura ni revisó archivos, no modificó código. Corrección implementada por Codex y pruebas ejecutadas localmente.
