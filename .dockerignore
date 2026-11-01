@@ -11,3 +11,8 @@
 **/__pycache__/
 **/*.bak
 **/*.pyc
+
+# Public visual configuration only; secrets stay excluded.
+!.streamlit/
+!.streamlit/config.toml
+.streamlit/secrets.toml

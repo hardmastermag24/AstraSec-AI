@@ -9,25 +9,27 @@ def apply_design():
     [data-testid=stHeader] button{color:#ffffff!important}
     [data-testid=stSidebar]{background:#ffffff;border-right:1px solid #e0e0e0}
     [data-testid=stSidebarNav]{display:none}
-    /* Sidebar navigation controls: visible on both white sidebar and dark header. */
-    [data-testid="stSidebarCollapseButton"]{visibility:visible!important;opacity:1!important}
+    /* Sidebar navigation controls: flat console styling and compact brand area. */
+    [data-testid="stSidebarHeader"]{height:0!important;min-height:0!important;margin-bottom:0!important;position:relative;z-index:2}
+    [data-testid="stSidebarCollapseButton"]{position:absolute;top:8px;right:0;visibility:visible!important;opacity:1!important;margin:0!important}
+    [data-testid="stSidebarUserContent"]{padding-top:12px!important}
     [data-testid="stSidebarCollapseButton"] button,
-    button[aria-label="Expand sidebar"]{
+    [data-testid="stExpandSidebarButton"]{
         display:inline-flex!important;align-items:center;justify-content:center;
         width:40px!important;height:40px!important;min-width:40px!important;
-        color:#ffffff!important;background:#0f62fe!important;
-        border:1px solid #0043ce!important;border-radius:8px!important;
-        box-shadow:0 2px 6px rgba(15,98,254,.22);opacity:1!important;visibility:visible!important;
-        transition:background-color .15s ease,box-shadow .15s ease;
+        border:0!important;border-radius:0!important;box-shadow:none!important;
+        opacity:1!important;visibility:visible!important;transition:background-color .15s ease;
     }
-    [data-testid="stSidebarCollapseButton"] button *,
-    button[aria-label="Expand sidebar"] *{color:#ffffff!important;opacity:1!important}
-    [data-testid="stSidebarCollapseButton"] button:hover,
-    button[aria-label="Expand sidebar"]:hover{background:#0043ce!important;box-shadow:0 3px 9px rgba(15,98,254,.3)}
+    [data-testid="stSidebarCollapseButton"] button{color:#161616!important;background:#ffffff!important}
+    [data-testid="stSidebarCollapseButton"] button *{color:#161616!important;opacity:1!important}
+    [data-testid="stSidebarCollapseButton"] button:hover{background:#e8e8e8!important}
+    [data-testid="stExpandSidebarButton"]{color:#ffffff!important;background:#161616!important;border-right:1px solid #393939!important}
+    [data-testid="stExpandSidebarButton"] *{color:#ffffff!important;opacity:1!important}
+    [data-testid="stExpandSidebarButton"]:hover{background:#393939!important}
     [data-testid="stSidebarCollapseButton"] button:focus-visible,
-    button[aria-label="Expand sidebar"]:focus-visible{outline:3px solid #78a9ff!important;outline-offset:3px!important}
+    [data-testid="stExpandSidebarButton"]:focus-visible{outline:2px solid #0f62fe!important;outline-offset:-2px!important}
     @media(prefers-reduced-motion:reduce){
-        [data-testid="stSidebarCollapseButton"] button,button[aria-label="Expand sidebar"]{transition:none!important}
+        [data-testid="stSidebarCollapseButton"] button,[data-testid="stExpandSidebarButton"]{transition:none!important}
     }
 
     .block-container{padding-top:4rem;padding-bottom:3rem;max-width:1600px}

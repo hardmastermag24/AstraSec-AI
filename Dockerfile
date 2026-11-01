@@ -6,6 +6,7 @@ RUN pip install --no-cache-dir -r deploy/requirements.pilot.txt && useradd --uid
 COPY app /app/app
 COPY tools /app/tools
 COPY agents /app/agents
+COPY .streamlit/config.toml /app/.streamlit/config.toml
 RUN mkdir -p /app/data/private /app/.streamlit && chown -R astra:astra /app/data /app/.streamlit
 USER astra
 EXPOSE 8502
