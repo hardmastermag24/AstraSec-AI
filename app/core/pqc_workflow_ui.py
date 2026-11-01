@@ -3,6 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 import streamlit as st
+from app.core.mascots import agent_activity
 from app.core.case_store import CaseStore, canonical
 from app.core.pqc_workflow import (QUESTION, DECISIONS, capture_summary, create_record,
     attach_plan, checked_plan, digest, register_review, validate_record, status, export_bundle)
@@ -96,7 +97,7 @@ def render_workflow(review, folder, archived_plan=None):
         consent = st.checkbox('Autorizar únicamente este resumen a IBM Orchestrate', key='pqc_consent_'+summary['payload_sha256'])
         if st.button('Solicitar un plan IBM nuevo', disabled=not consent):
             try:
-                with st.spinner('Consultando IBM con el resumen revisado…'):
+                with agent_activity("quantum", "Consultando IBM", "Esperando respuesta del proveedor autorizado.", completed="Consulta finalizada"):
                     result = analyze_real_capabilities(review)
                     next_record = attach_plan(record, result)
                     # Preserve older plans; never silently replace the historical artifact.

@@ -6,6 +6,7 @@ from __future__ import annotations
 import streamlit as st
 from app.core.ingest import ingest_file, ALLOWED_EXTENSIONS
 from app.utils.helpers import get_int_env
+from app.core.mascots import agent_activity, update_activity
 
 
 def render() -> None:
@@ -35,21 +36,24 @@ def render() -> None:
                 st.info(f"ℹ️ **{uf.name}** ya está cargado. Se reemplazará.")
 
         if st.button("⬆️ Procesar archivos seleccionados", type="primary"):
-            progress = st.progress(0)
             total = len(uploaded_files)
-            for i, uf in enumerate(uploaded_files):
-                data = uf.read()
-                doc = ingest_file(uf.name, data, chunk_size=chunk_size, overlap=overlap)
-                st.session_state.documents[uf.name] = doc
-                progress.progress((i + 1) / total)
-                if doc.ok:
-                    st.success(
-                        f"✅ **{uf.name}** — {len(doc.chunks)} fragmentos extraídos "
-                        f"({len(doc.full_text):,} caracteres)"
-                    )
-                else:
-                    st.error(f"❌ **{uf.name}** — {doc.error}")
-            progress.empty()
+            failed = 0
+            with agent_activity("scanner", "Leyendo tus evidencias", "Extracción local de texto y fragmentos.", completed="Procesamiento terminado") as status:
+                for i, uf in enumerate(uploaded_files):
+                    status(f"Archivo {i + 1} de {total} · {uf.name}", i / total)
+                    data = uf.getvalue()
+                    doc = ingest_file(uf.name, data, chunk_size=chunk_size, overlap=overlap)
+                    st.session_state.documents[uf.name] = doc
+                    status(f"{i + 1} de {total} procesados · {uf.name}", (i + 1) / total)
+                    if doc.ok:
+                        st.success(
+                            f"✅ **{uf.name}** — {len(doc.chunks)} fragmentos extraídos "
+                            f"({len(doc.full_text):,} caracteres)"
+                        )
+                    else:
+                        failed += 1
+                        st.error(f"❌ **{uf.name}** — {doc.error}")
+            update_activity("scanner", "error" if failed else "done", "Carga terminada con incidencias" if failed else "Evidencias listas para consultar", f"{total - failed} de {total} archivos procesados correctamente.", 1)
 
     # Mostrar documentos cargados
     st.divider()

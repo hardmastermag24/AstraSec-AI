@@ -6,6 +6,7 @@ from __future__ import annotations
 import streamlit as st
 from app.core.rag import retrieve
 from app.utils.helpers import get_int_env
+from app.core.mascots import agent_activity
 
 
 def _all_chunks():
@@ -53,7 +54,8 @@ def render() -> None:
         )
 
     if st.button("🔍 Buscar", type="primary", disabled=not query.strip()):
-        results = retrieve(query, all_chunks, top_k=int(top_k_input))
+        with agent_activity("analyst", "Buscando en tus documentos", f"Consultando {len(all_chunks)} fragmentos locales.", completed="Búsqueda terminada"):
+            results = retrieve(query, all_chunks, top_k=int(top_k_input))
 
         if not results:
             st.info("No se encontraron fragmentos relevantes para esta consulta.")

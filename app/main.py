@@ -101,6 +101,16 @@ with st.sidebar:
 # --------------------------------------------------------------------------
 # Enrutado de páginas
 # --------------------------------------------------------------------------
+from app.core.mascots import render_companion, render_gallery
+with st.sidebar:
+    with st.expander("Mascotas"):
+        st.toggle("Mostrar mascotas", value=True, key="show_mascots")
+        st.toggle("Animar mascotas", value=True, key="animate_mascots")
+
+render_companion(page)
+if page == "⚙️ Configuración":
+    render_gallery()
+
 if page == "◉ Resumen":
     from app.core.dashboard import render
     render()

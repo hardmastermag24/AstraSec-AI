@@ -1,0 +1,12 @@
+AGENTES ANIMADOS — 1 de noviembre de 2026
+
+Los robots acompañan las tareas de lectura de archivos, búsqueda local, análisis y generación de reportes. El estado cambia durante la operación y muestra finalización o incidencias. La carga avanza según los archivos procesados; no se añaden demoras artificiales.
+
+Configuración > Probar animaciones de los agentes permite ver estados de muestra sin ejecutar tareas. Mascotas, en la barra lateral, permite ocultarlos o desactivar el movimiento. Se respeta la preferencia de movimiento reducido del sistema.
+
+Los dibujos SVG y sus animaciones se incluyen en el código. No requieren descargas externas ni llamadas a un modelo. Un movimiento o un estado completado no certifica seguridad ni validez de un análisis. Las consultas IBM conservan sus controles y autorización.
+
+Proyecto activo: C:\DatosLocales\Proyectos\AstraSec IA
+Copia de desarrollo: implementation/AstraSec-IA en SignalLab.
+Repositorio privado: https://github.com/hardmastermag24/AstraSec-AI
+Las entregas fechadas y los respaldos conservan sus versiones históricas.

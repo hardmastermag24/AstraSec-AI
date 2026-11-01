@@ -1,6 +1,7 @@
 """PQC inventory, IBM interpretation and synthetic COS archive UI."""
 import json
 import streamlit as st
+from app.core.mascots import agent_activity
 from app.core.pqc import synthetic_inventory, assess_inventory, pqc_messages, build_archive
 from app.core.cos_archive import cos_status, archive_synthetic_pqc
 from app.core.agent import OrchestrateProvider
@@ -39,9 +40,11 @@ def render_pqc():
         for msg in pqc_messages():st.text(msg['role']+': '+msg['content'])
     if st.button('Analizar caso PQC sintético con IBM',type='primary'):
         st.session_state.pop('pqc_ibm',None)
-        with st.spinner('Consultando AstraSec PQC en IBM…'):
-            try:st.session_state.pqc_ibm=OrchestrateProvider().analyze_pqc_synthetic()
-            except Exception:st.error('No se obtuvo un análisis válido de IBM; no se generó un reporte nuevo. Revisar configuración o disponibilidad.')
+        try:
+            with agent_activity("quantum", "Consultando IBM", "Esperando respuesta del proveedor autorizado.", completed="Consulta finalizada"):
+                st.session_state.pqc_ibm=OrchestrateProvider().analyze_pqc_synthetic()
+        except Exception:
+            st.error('No se obtuvo un análisis válido de IBM; no se generó un reporte nuevo. Revisar configuración o disponibilidad.')
     result=st.session_state.get('pqc_ibm')
     if result:
         st.success('Respuesta IBM con secciones y fuentes válidas; requiere revisión técnica.')

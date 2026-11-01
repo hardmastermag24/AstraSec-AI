@@ -9,6 +9,7 @@ from datetime import datetime
 import streamlit as st
 from app.core.report import generate_report
 from app.core.report_pdf import generate_pdf
+from app.core.mascots import agent_activity
 
 
 def render() -> None:
@@ -102,16 +103,18 @@ def render() -> None:
 
         ai_provider = os.environ.get("AI_PROVIDER", "demo").strip()
 
-        report_md = generate_report(
-            lab=lab,
-            documents=documents,
-            findings=findings,
-            hypotheses=hypotheses,
-            recommendations=recommendations,
-            limitations=limitations,
-            analyst_notes=analyst_notes,
-            ai_provider="Generación local; proveedor configurado: " + ai_provider,
-        )
+        with agent_activity("admin", "Preparando tu reporte", "Generando Markdown y PDF localmente.", completed="Reporte listo para descargar"):
+            report_md = generate_report(
+                lab=lab,
+                documents=documents,
+                findings=findings,
+                hypotheses=hypotheses,
+                recommendations=recommendations,
+                limitations=limitations,
+                analyst_notes=analyst_notes,
+                ai_provider="Generación local; proveedor configurado: " + ai_provider,
+            )
+            report_pdf = generate_pdf(report_md)
 
         st.success("✅ Reporte generado.")
 
@@ -133,7 +136,7 @@ def render() -> None:
 
         st.download_button(
             label="⬇️ Descargar reporte PDF",
-            data=generate_pdf(report_md),
+            data=report_pdf,
             file_name=filename.removesuffix(".md") + ".pdf",
             mime="application/pdf",
         )

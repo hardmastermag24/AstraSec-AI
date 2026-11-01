@@ -1,6 +1,7 @@
 """Isolated UI for validating IBM using fixed synthetic data."""
 import json
 import streamlit as st
+from app.core.mascots import agent_activity
 from app.core.agent import OrchestrateProvider
 from app.core.synthetic_agent import synthetic_chunks, synthetic_messages, report_lines, CASE_NAME
 from app.core.lab import Laboratory
@@ -18,12 +19,12 @@ def render_synthetic():
             st.text(msg['role'] + ': ' + msg['content'])
     if st.button('🤖 Analizar caso sintético con IBM', type='primary'):
         st.session_state.pop('synthetic_analysis', None)
-        with st.spinner('Consultando IBM Orchestrate…'):
-            try:
+        try:
+            with agent_activity("advisor", "Consultando IBM", "Esperando respuesta del proveedor autorizado.", completed="Consulta finalizada"):
                 result = OrchestrateProvider().analyze_synthetic()
                 st.session_state.synthetic_analysis = result
-            except Exception as exc:
-                st.error(str(exc) if isinstance(exc, (RuntimeError, ValueError, EnvironmentError)) else 'No se pudo completar el análisis. Revisar la conexión y configuración de IBM.')
+        except Exception as exc:
+            st.error(str(exc) if isinstance(exc, (RuntimeError, ValueError, EnvironmentError)) else 'No se pudo completar el análisis. Revisar la conexión y configuración de IBM.')
     result = st.session_state.get('synthetic_analysis')
     if not result:
         return

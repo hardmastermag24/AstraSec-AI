@@ -8,6 +8,7 @@ import streamlit as st
 from app.core.rag import retrieve, format_context_for_prompt
 from app.core.agent import load_provider, DEMO_LABEL
 from app.utils.helpers import get_int_env
+from app.core.mascots import agent_activity
 
 
 def _all_chunks():
@@ -88,16 +89,16 @@ def render() -> None:
 
         # Generar respuesta del agente
         with st.chat_message("assistant", avatar="🔐"):
-            with st.spinner("Analizando…"):
-                try:
+            try:
+                with agent_activity("advisor", "Analizando la consulta", "Preparando respuesta de demostración." if ai_provider_name == "demo" else "Esperando respuesta del proveedor configurado.", completed="Respuesta preparada"):
                     agent = load_provider()
                     response = agent.analyze(
                         query=user_input,
                         context_chunks=results,
                         conversation_history=st.session_state.conversation[:-1],
                     )
-                except Exception as exc:  # noqa: BLE001
-                    response = f"❌ Error al consultar el agente: {exc}"
+            except Exception as exc:  # noqa: BLE001
+                response = f"❌ Error al consultar el agente: {exc}"
 
             st.markdown(response)
             st.session_state.conversation.append({"role": "agent", "content": response})

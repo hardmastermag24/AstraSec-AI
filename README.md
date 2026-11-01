@@ -32,7 +32,7 @@ El archivo .env.example es una plantilla. La copia de entrega no contiene .env, 
 
 IBM Bob es obligatorio en el desarrollo del programa; watsonx es opcional según su guía. bob_sessions conserva tres capturas históricas. Este incremento se implementó con Codex; no se atribuye a Bob. Usar solo servicios habilitados, sin nuevas instancias ni ampliación IAM.
 
-Pendientes: revisión humana real, evaluación con usuarios, métricas de utilidad, constancias, video final y acceso del evaluador al prototipo y código. Repositorio privado: https://github.com/hardmastermag24/astrasec-ia. El acceso del evaluador todavía debe coordinarse.
+Pendientes: revisión humana real, evaluación con usuarios, métricas de utilidad, constancias, video final y acceso del evaluador al prototipo y código. Repositorio privado: https://github.com/hardmastermag24/AstraSec-AI. El acceso del evaluador todavía debe coordinarse.
 
 ## Demo y validación
 
@@ -51,3 +51,7 @@ Código consolidado con asistencia de Codex; uso histórico de IBM Bob documenta
 ## Corrección de consulta del 25/10/2026
 
 El recolector consulta el inventario completo de dpkg y filtra registros instalados tras validar salida y truncado. Cinco pruebas nuevas cubren la corrección. La recaptura real sigue pendiente de ejecución manual en Ubuntu; no se sobrescribe la evidencia anterior. Nueva revisión conceptual Bob conservada como B04 en la copia Git.
+
+## Agentes animados
+
+La interfaz muestra estados de trabajo durante la carga de archivos, búsqueda, análisis y generación de reportes. En Configuración se pueden probar las animaciones; la barra lateral permite ocultarlas o detener el movimiento. Consulta docs/AGENTES_ANIMADOS_20261101.txt.
