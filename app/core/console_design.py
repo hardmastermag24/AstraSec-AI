@@ -9,6 +9,27 @@ def apply_design():
     [data-testid=stHeader] button{color:#ffffff!important}
     [data-testid=stSidebar]{background:#ffffff;border-right:1px solid #e0e0e0}
     [data-testid=stSidebarNav]{display:none}
+    /* Sidebar navigation controls: visible on both white sidebar and dark header. */
+    [data-testid="stSidebarCollapseButton"]{visibility:visible!important;opacity:1!important}
+    [data-testid="stSidebarCollapseButton"] button,
+    button[aria-label="Expand sidebar"]{
+        display:inline-flex!important;align-items:center;justify-content:center;
+        width:40px!important;height:40px!important;min-width:40px!important;
+        color:#ffffff!important;background:#0f62fe!important;
+        border:1px solid #0043ce!important;border-radius:8px!important;
+        box-shadow:0 2px 6px rgba(15,98,254,.22);opacity:1!important;visibility:visible!important;
+        transition:background-color .15s ease,box-shadow .15s ease;
+    }
+    [data-testid="stSidebarCollapseButton"] button *,
+    button[aria-label="Expand sidebar"] *{color:#ffffff!important;opacity:1!important}
+    [data-testid="stSidebarCollapseButton"] button:hover,
+    button[aria-label="Expand sidebar"]:hover{background:#0043ce!important;box-shadow:0 3px 9px rgba(15,98,254,.3)}
+    [data-testid="stSidebarCollapseButton"] button:focus-visible,
+    button[aria-label="Expand sidebar"]:focus-visible{outline:3px solid #78a9ff!important;outline-offset:3px!important}
+    @media(prefers-reduced-motion:reduce){
+        [data-testid="stSidebarCollapseButton"] button,button[aria-label="Expand sidebar"]{transition:none!important}
+    }
+
     .block-container{padding-top:4rem;padding-bottom:3rem;max-width:1600px}
     h1,h2,h3{color:#161616!important;letter-spacing:0!important;font-weight:400!important}
     h1{font-size:2rem!important;line-height:1.25!important}
