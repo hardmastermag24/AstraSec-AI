@@ -1,0 +1,10 @@
+PRUEBA REAL IBM INTEGRADA — 1 de noviembre de 2026
+
+Ruta: Agente > Modo del agente > Prueba real IBM · datos ficticios.
+Disponible incluso cuando la conversación general utiliza AI_PROVIDER=demo.
+
+Incluye exactamente eventos_acceso_FICTICIOS.txt e inventario_FICTICIO.json de DEMO-AGENTES-ANIMADOS y la respuesta real previamente obtenida de IBM Orchestrate (8.48 segundos). Los archivos, instrucciones, contenido enviado y respuesta se cotejan para recuperar el resultado sin repetir llamadas. La respuesta conservada distingue seis fallos SSH, ausencia de accesos exitosos y configuración declarada; no acredita un incidente real.
+
+La vista permite revisar ambas fuentes, consultar las cuatro secciones y descargar el JSON con trazabilidad. Solicitar otra respuesta exige marcar la autorización y pulsar el botón. Solo se envían las fuentes fijas verificadas; no se aceptan documentos de sesión, historial ni evidencias reales. Las nuevas respuestas válidas se conservan por versión bajo data/private/ibm_demo, fuera del control de versiones. No hay consultas automáticas ni sustitución de errores por respuestas demo.
+
+El resultado distribuido contiene únicamente información ficticia y metadatos de la consulta autorizada. No incluye credenciales. La validación comprueba estructura y correspondencia de archivos, no demuestra corrección semántica ni aprobación humana. La conversación, validación sintética histórica y flujo PQC anterior se conservan.

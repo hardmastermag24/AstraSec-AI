@@ -55,3 +55,7 @@ El recolector consulta el inventario completo de dpkg y filtra registros instala
 ## Agentes animados
 
 La interfaz muestra estados de trabajo durante la carga de archivos, búsqueda, análisis y generación de reportes. En Configuración se pueden probar las animaciones; la barra lateral permite ocultarlas o detener el movimiento. Consulta docs/AGENTES_ANIMADOS_20261101.txt.
+
+## Prueba real IBM integrada
+
+En Agente > Prueba real IBM · datos ficticios puedes recuperar la respuesta real archivada para los dos archivos de DEMO-AGENTES-ANIMADOS, revisar sus fuentes y descargar el JSON. Abrir la pantalla no consulta IBM. Una consulta nueva requiere autorización explícita y conserva su resultado por versión. Consulta docs/PRUEBA_IBM_INTEGRADA_20261101.txt.

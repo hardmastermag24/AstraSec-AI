@@ -21,6 +21,12 @@ def _all_chunks():
 def render() -> None:
     st.header("🤖 Agente de análisis")
 
+    mode = st.radio("Modo del agente", ["Conversación", "Prueba real IBM · datos ficticios"], key="agent_mode")
+    if mode == "Prueba real IBM · datos ficticios":
+        from app.core.ibm_demo_ui import render as render_ibm_demo
+        render_ibm_demo()
+        return
+
     ai_provider_name = os.environ.get("AI_PROVIDER", "demo").strip().lower()
     if ai_provider_name == "orchestrate":
         mode = st.radio("Área de análisis", ["Criptografía poscuántica", "Validación general"], horizontal=True)
