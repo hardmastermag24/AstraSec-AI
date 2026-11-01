@@ -42,5 +42,10 @@ def apply_design():
     [data-testid=stCaptionContainer] *{color:#525252!important} [data-testid=stSidebar] [data-testid=stRadio] p{font-size:14px} </style>''',unsafe_allow_html=True)
 
 def brand():
-    st.markdown('<div class="console-brand">AstraSec AI</div>',unsafe_allow_html=True)
+    from pathlib import Path
+    logo = Path(__file__).resolve().parents[1] / 'assets/astrasec-logo.svg'
+    if logo.is_file():
+        st.image(str(logo), width="stretch", alt="AstraSec AI · Evidencia, análisis y decisión")
+    else:
+        st.markdown('<div class="console-brand">AstraSec AI</div>', unsafe_allow_html=True)
     st.caption('Gestión de evidencias criptográficas')
