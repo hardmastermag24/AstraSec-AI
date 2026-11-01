@@ -64,7 +64,7 @@ with st.sidebar:
 
     ai_provider = os.environ.get("AI_PROVIDER", "demo").strip().lower()
     if ai_provider == "demo":
-        st.warning("⚠️ Modo demostración activo\nLas respuestas son ficticias.", icon="⚠️")
+        st.warning("Conversación en modo demo.\nLa prueba real IBM tiene su propio estado y autorización.", icon="⚠️")
     else:
         st.caption(f"Proveedor configurado: {ai_provider} · ver estados en Resumen")
 
