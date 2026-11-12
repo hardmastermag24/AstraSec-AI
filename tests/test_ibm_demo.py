@@ -8,7 +8,8 @@ import pytest
 from app.core import ibm_demo
 
 
-def test_archived_result_matches_exact_sources_and_response():
+def test_archived_result_matches_exact_sources_and_response(monkeypatch, tmp_path):
+    monkeypatch.setattr(ibm_demo, 'PRIVATE', tmp_path)
     receipt = ibm_demo.load_saved()
     assert receipt['structure_valid'] is True
     assert receipt['input_sha256'] == ibm_demo.input_hash()
@@ -96,3 +97,14 @@ def test_failed_new_call_keeps_archived_real_result(monkeypatch):
     assert not app.exception
     assert any('Se conserva el resultado anterior' in item.value for item in app.error)
     assert any('Resultado real de IBM recuperado' in item.value for item in app.success)
+
+
+def test_latest_local_receipt_takes_precedence(monkeypatch, tmp_path):
+    monkeypatch.setattr(ibm_demo, 'PRIVATE', tmp_path)
+    archived = ibm_demo.load_saved()
+    newer = copy.deepcopy(archived)
+    newer['elapsed_seconds'] = 12.45
+    newer['timestamp_utc'] = '2026-11-04T12:00:00+00:00'
+    (tmp_path / '20261101.json').write_text(json.dumps(archived), encoding='utf-8')
+    (tmp_path / '20261104.json').write_text(json.dumps(newer), encoding='utf-8')
+    assert ibm_demo.load_saved() == newer

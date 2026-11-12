@@ -21,7 +21,13 @@ def _all_chunks():
 def render() -> None:
     st.header("🤖 Agente de análisis")
 
-    mode = st.radio("Modo del agente", ["Conversación", "Prueba real IBM · datos ficticios"], key="agent_mode")
+    mode = st.radio("Modo del agente", ["Captura real Ubuntu / Kali", "Conversación", "Prueba real IBM · datos ficticios"], key="agent_mode")
+    if mode == "Captura real Ubuntu / Kali":
+        st.caption("Revisa las evidencias recopiladas en tus máquinas virtuales. Disponible sin conexión a IBM.")
+        from app.core.real_capture_ui import render_real_capture
+        render_real_capture()
+        return
+
     if mode == "Prueba real IBM · datos ficticios":
         from app.core.ibm_demo_ui import render as render_ibm_demo
         render_ibm_demo()

@@ -46,7 +46,8 @@ def render_real_capture():
     # ---- Observación SSH ----
     kex=load_kex_observation()
     if kex:
-        st.subheader('Prueba de intercambio SSH observada')
+        st.subheader('Archivo histórico · observación SSH independiente')
+        st.caption('Esta observación no forma parte de la captura seleccionada ni de su informe local.')
         src_type=kex.get('source_type','desconocido')
         hash_ok=kex.get('original_file_hash_verified',False)
         if hash_ok:
@@ -78,7 +79,7 @@ def render_real_capture():
             with st.expander(item['source']+' · '+', '.join(item['algorithms'])):
                 st.code(item['evidence'],language=None);st.caption(item['meaning'])
     for item in review['limitations']:st.caption(item)
-    md=report_markdown(review,kex_obs=kex)
+    md=report_markdown(review,kex_obs={})
     st.download_button('Descargar revisión real PDF',generate_pdf(md),file_name='astrasec_captura_real.pdf',mime='application/pdf')
     st.download_button('Descargar revisión real JSON',json.dumps(review,ensure_ascii=False,indent=2),file_name='astrasec_captura_real.json',mime='application/json')
     st.download_button('Descargar revisión real Markdown',md,file_name='astrasec_captura_real.md',mime='text/markdown')

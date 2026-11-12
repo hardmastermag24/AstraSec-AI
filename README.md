@@ -48,6 +48,10 @@ Copiar .env.example a .env y establecer AI_PROVIDER=demo; nunca copiar credencia
 
 Código consolidado con asistencia de Codex; uso histórico de IBM Bob documentado por separado. Repositorio privado, sin licencia de distribución pública asignada. El material oficial del programa no se incluye como fuente redistribuible.
 
+## Recorrido para la entrega a IBM
+
+Ejecuta la aplicación con `AI_PROVIDER=demo`. En **Agente → Captura real Ubuntu / Kali**, puedes verificar los archivos de una captura local autorizada y revisar sus fuentes. El informe de esa captura se genera por separado de la observación SSH histórica. En una instalación sin capturas locales, **Demo de un caso** y **Agente → Prueba real IBM · datos ficticios** permiten recorrer la demostración y consultar el resultado archivado de IBM sin hacer una nueva consulta.
+
 ## Corrección de consulta del 25/10/2026
 
 El recolector consulta el inventario completo de dpkg y filtra registros instalados tras validar salida y truncado. Cinco pruebas nuevas cubren la corrección. La recaptura real sigue pendiente de ejecución manual en Ubuntu; no se sobrescribe la evidencia anterior. Nueva revisión conceptual Bob conservada como B04 en la copia Git.
