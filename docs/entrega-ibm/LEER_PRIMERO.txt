@@ -1,0 +1,8 @@
+ASTRASEC AI - DOCUMENTACION INTEGRAL PARA IBM
+Version documental 2.0 - 28 de noviembre de 2026
+
+Informe con portada, indice navegable, introduccion, objetivos, fundamentos, arquitectura, guia de prueba, validacion, contribucion al desarrollo humano, alcances futuros, piloto, conclusiones y fuentes.
+
+Probar la aplicacion: https://astrasec-ai.streamlit.app/
+
+PDF para entrega y Word editable. Se conservan las suites de 167 y 14 pruebas separadas y una guia breve para evaluadores. Los beneficios sociales y futuros se presentan como propuestas por validar. No enviado al programa.

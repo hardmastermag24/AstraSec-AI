@@ -1,5 +1,18 @@
-# AstraSec IA
+# AstraSec AI
 
+## Evaluación del programa IBM
+
+**[Probar la aplicación pública](https://astrasec-ai.streamlit.app/)** · **[Documentación final y descargas](docs/entrega-ibm/README.md)**
+
+- [Informe profesional PDF de 17 páginas](docs/entrega-ibm/AstraSec_AI_Documentacion_Integral_IBM.pdf)
+- [Word editable](docs/entrega-ibm/AstraSec_AI_Documentacion_Integral_IBM.docx)
+- [Paquete completo de entrega](docs/entrega-ibm/AstraSec_AI_Entrega_IBM_Integral_2026-11-28.zip)
+
+Para probar: deja Ubuntu, pulsa **Ver resultado del ejemplo**, revisa las fuentes y pulsa **Preparar informe**. El ejemplo es ficticio y no requiere credenciales IBM.
+
+La edición web ofrece revisión de capturas en tres pasos y resultados Quantum archivados. El agente IBM y los expedientes privados permanecen en la edición de laboratorio. Documentación final versión 2.0 del 28 de noviembre de 2026; evidencias de 167 pruebas del laboratorio y 14 pruebas web, como suites separadas.
+
+## Laboratorio local y antecedentes
 Piloto local para revisar capacidades criptográficas de laboratorios autorizados y preparar un expediente con fuentes, límites y revisión del responsable. Estado consolidado del 25 de octubre de 2026.
 
 ## Flujo PQC vigente
@@ -32,7 +45,7 @@ El archivo .env.example es una plantilla. La copia de entrega no contiene .env, 
 
 IBM Bob es obligatorio en el desarrollo del programa; watsonx es opcional según su guía. bob_sessions conserva tres capturas históricas. Este incremento se implementó con Codex; no se atribuye a Bob. Usar solo servicios habilitados, sin nuevas instancias ni ampliación IAM.
 
-Pendientes: revisión humana real, evaluación con usuarios, métricas de utilidad, constancias, video final y acceso del evaluador al prototipo y código. Repositorio privado: https://github.com/hardmastermag24/AstraSec-AI. El acceso del evaluador todavía debe coordinarse.
+Pendientes: revisión humana real, evaluación con usuarios, métricas de utilidad, constancias, video final y acceso del evaluador al prototipo y código. Repositorio público: https://github.com/hardmastermag24/AstraSec-AI. La edición web y la documentación final están enlazadas al inicio; el acceso a datos privados del laboratorio debe coordinarse por separado.
 
 ## Demo y validación
 
@@ -46,7 +59,7 @@ Copiar .env.example a .env y establecer AI_PROVIDER=demo; nunca copiar credencia
 
 ## Autoría y distribución
 
-Código consolidado con asistencia de Codex; uso histórico de IBM Bob documentado por separado. Repositorio privado, sin licencia de distribución pública asignada. El material oficial del programa no se incluye como fuente redistribuible.
+Código consolidado con asistencia de Codex; uso histórico de IBM Bob documentado por separado. Repositorio público, sin licencia de código abierto asignada. El material oficial del programa no se incluye como fuente redistribuible.
 
 ## Recorrido para la entrega a IBM
 

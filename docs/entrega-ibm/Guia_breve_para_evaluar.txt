@@ -1,0 +1,13 @@
+ASTRASEC AI - PRUEBA RAPIDA
+
+Probar AstraSec AI: https://astrasec-ai.streamlit.app/
+
+1. Deja Ubuntu y pulsa Ver resultado del ejemplo.
+2. Revisa 12/12 archivos y tres observaciones ficticias con sus fuentes.
+3. Pulsa Preparar informe y descarga el PDF o JSON.
+
+En IBM Quantum consulta Bell y control y descarga sus resultados archivados. Abrir IBM Quantum lleva al portal externo y puede pedir una cuenta IBM; no se ejecutan trabajos nuevos.
+
+La web verifica capturas y prepara un siguiente paso de revision. El agente IBM y los expedientes privados pertenecen a la edicion de laboratorio. Para evaluar no necesitas cargar documentos ni credenciales.
+
+Codigo: https://github.com/hardmastermag24/AstraSec-AI
