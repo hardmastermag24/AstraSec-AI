@@ -1,6 +1,6 @@
 # AstraSec AI entrega final del 29 de noviembre de 2026
 
-Versión documental **2.3** · Aplicación **1.3.0**.
+Versión documental **2.4** · Aplicación **1.3.1**.
 
 [Probar la aplicación](https://astrasec-ai.streamlit.app/) · [Ver los videos dentro de la aplicación](https://astrasec-ai.streamlit.app/?section=Videos+y+entrega)
 
@@ -8,7 +8,7 @@ Empieza con **Prueba guiada**, crea el informe y descarga el PDF. No necesitas c
 
 - [Documento final PDF de 9 páginas](Documentacion/AstraSec_AI_Entrega_Final_IBM.pdf)
 - [Documento Word editable](Documentacion/AstraSec_AI_Entrega_Final_IBM.docx)
-- [Presentación narrada de 2 min 41 s](Videos/AstraSec_Presentacion_IBM_2026.mp4)
+- [Presentación narrada de 2 min 51 s](Videos/AstraSec_Presentacion_IBM_2026.mp4)
 - [Prueba rápida de 57 s](Videos/AstraSec_Prueba_Rapida.mp4)
 - [Guía para participantes](Guia_para_probar.txt)
 - [Plantilla para observar pruebas con personas](Observacion_usuarios_plantilla.csv)
@@ -23,7 +23,7 @@ Empieza con **Prueba guiada**, crea el informe y descarga el PDF. No necesitas c
 
 ## Logo mascotas y diseño adaptable
 
-La edición web 1.3.0 conserva el logo y las 16 mascotas del proyecto. [Archivos de identidad visual](Identidad_visual/README.md) y [registro de revisión responsive](Evidencias/Revision_responsive.json). En el menú, Identidad visual permite ocultar mascotas o pausar su animación; Cómo funciona muestra la colección completa. Se revisaron ventanas de 390, 768 y 1366 píxeles sin desbordamiento horizontal de la página.
+La edición web 1.3.1 conserva el logo y las 16 mascotas del proyecto y ofrece navegación compacta para celular. [Archivos de identidad visual](Identidad_visual/README.md) y [registro de revisión responsive](Evidencias/Revision_responsive.json). Opciones de vista permite ocultar mascotas o pausar su animación; Cómo funciona muestra la colección completa. La web está preparada para Safari en iOS y Chrome en Android; las pruebas en dispositivos reales siguen pendientes. La revisión anterior 1.3.0 cubrió ventanas de 390, 768 y 1366 píxeles; la edición 1.3.1 incluye una captura pública de 390 píxeles y navegación compacta. Las mediciones y sus límites se conservan en el registro responsive.
 
 ## IBM Quantum
 
@@ -31,7 +31,7 @@ La conexión de lectura desde la web fue verificada el 29 de noviembre. IBM resp
 
 ## Cómo se crearon los videos
 
-Son montajes narrados con capturas reales de la aplicación y láminas explicativas. La apertura conceptual de ocho segundos de la presentación se creó con Google Flow usando 10 créditos existentes, sin comprar servicios. La narración es sintética y se generó localmente con Piper `es_MX-claude-high` (modelo con licencia Apache 2.0). Los SRT acompañan cada MP4; el reproductor de la aplicación activa subtítulos. Los JSON describen el montaje, su duración y el SHA-256. Se verificó la decodificación completa de ambos videos.
+La presentación final se actualizó con logos y mascotas originales, reportes, IBM Bob, Orchestrate y Quantum. Dura 170.8 segundos e incluye 116.17 segundos de la solución en pantalla. La narración sintética usa la voz mexicana `es-MX-JorgeNeural`, en una pista continua. El video es un montaje con capturas reales de las ediciones 1.3.0 y 1.3.1; no utiliza apertura generada con Flow. Los dos recorridos breves conservan la narración local Piper `es_MX-claude-high`. Los SRT acompañan cada MP4 y los JSON describen la edición, duración y SHA-256. La decodificación completa de los tres videos fue verificada. [Ver la presentación pública en Drive](https://drive.google.com/file/d/1uBj_fUj8G22leYheygeYm9KpFoZvfq6z/view).
 
 ## Qué falta validar
 

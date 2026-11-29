@@ -1,0 +1,181 @@
+{
+  "title": "AstraSec AI · Presentación final IBM",
+  "version": "2026-11-29-actualizada",
+  "duration_seconds": 170.8,
+  "solution_on_screen_seconds": 116.175,
+  "narration": {
+    "synthetic": true,
+    "voice": "es-MX-JorgeNeural",
+    "locale": "es-MX",
+    "continuous_track": true,
+    "words": 374
+  },
+  "visuals": "Montaje con capturas reales de la aplicación; no es una grabación continua. Logo y mascotas originales.",
+  "flow_intro_used": false,
+  "quantum": "Consulta de lectura real a trabajo existente; conteos históricos.",
+  "orchestrate": "Respuesta real archivada, dos archivos ficticios.",
+  "bob": "Sesiones guardadas del 22 de octubre; no acreditan que toda instrucción concluyera con éxito. Adaptaciones posteriores: Codex.",
+  "application": "https://astrasec-ai.streamlit.app/",
+  "public_video": "https://drive.google.com/file/d/1uBj_fUj8G22leYheygeYm9KpFoZvfq6z/view",
+  "sha256": "d4c0fadf7ea5f253fc29ad72ce52da04c902542288573369db149efc16b39db2",
+  "frames": [
+    {
+      "scene": 1,
+      "key": "01_portada",
+      "start": 0.0,
+      "end": 13.75,
+      "seconds": 13.75,
+      "solution_on_screen": false
+    },
+    {
+      "scene": 2,
+      "key": "02_inicio",
+      "start": 13.75,
+      "end": 19.75,
+      "seconds": 6.0,
+      "solution_on_screen": true
+    },
+    {
+      "scene": 2,
+      "key": "03_guiada_resultado",
+      "start": 19.75,
+      "end": 26.2125,
+      "seconds": 6.462499999999999,
+      "solution_on_screen": true
+    },
+    {
+      "scene": 2,
+      "key": "04_guiada_tarea",
+      "start": 26.2125,
+      "end": 30.2125,
+      "seconds": 4.0,
+      "solution_on_screen": true
+    },
+    {
+      "scene": 3,
+      "key": "05_vulnerabilidades",
+      "start": 30.2125,
+      "end": 37.2125,
+      "seconds": 7.0,
+      "solution_on_screen": true
+    },
+    {
+      "scene": 3,
+      "key": "06_inventario",
+      "start": 37.2125,
+      "end": 50.575,
+      "seconds": 13.362500000000004,
+      "solution_on_screen": true
+    },
+    {
+      "scene": 4,
+      "key": "07_carga",
+      "start": 50.575,
+      "end": 58.575,
+      "seconds": 8.0,
+      "solution_on_screen": true
+    },
+    {
+      "scene": 4,
+      "key": "08_resultados_trivy",
+      "start": 58.575,
+      "end": 68.4125,
+      "seconds": 9.837499999999991,
+      "solution_on_screen": true
+    },
+    {
+      "scene": 5,
+      "key": "09_descargar",
+      "start": 68.4125,
+      "end": 74.4125,
+      "seconds": 6.0,
+      "solution_on_screen": true
+    },
+    {
+      "scene": 5,
+      "key": "10_pdf",
+      "start": 74.4125,
+      "end": 84.6,
+      "seconds": 10.1875,
+      "solution_on_screen": false
+    },
+    {
+      "scene": 6,
+      "key": "11_bob_original",
+      "start": 84.6,
+      "end": 90.6,
+      "seconds": 6.0,
+      "solution_on_screen": false
+    },
+    {
+      "scene": 6,
+      "key": "12_bob_detalle",
+      "start": 90.6,
+      "end": 102.525,
+      "seconds": 11.925000000000011,
+      "solution_on_screen": false
+    },
+    {
+      "scene": 7,
+      "key": "13_orchestrate",
+      "start": 102.525,
+      "end": 112.525,
+      "seconds": 10.0,
+      "solution_on_screen": true
+    },
+    {
+      "scene": 7,
+      "key": "14_orchestrate_fuentes",
+      "start": 112.525,
+      "end": 124.0125,
+      "seconds": 11.487499999999997,
+      "solution_on_screen": true
+    },
+    {
+      "scene": 8,
+      "key": "15_quantum_entrada",
+      "start": 124.0125,
+      "end": 131.0125,
+      "seconds": 6.999999999999986,
+      "solution_on_screen": true
+    },
+    {
+      "scene": 8,
+      "key": "16_quantum_conectado",
+      "start": 131.0125,
+      "end": 139.0125,
+      "seconds": 8.0,
+      "solution_on_screen": true
+    },
+    {
+      "scene": 8,
+      "key": "17_quantum_conteos",
+      "start": 139.0125,
+      "end": 146.0375,
+      "seconds": 7.025000000000006,
+      "solution_on_screen": true
+    },
+    {
+      "scene": 9,
+      "key": "18_movil_futuro",
+      "start": 146.0375,
+      "end": 158.0375,
+      "seconds": 12.0,
+      "solution_on_screen": true
+    },
+    {
+      "scene": 9,
+      "key": "19_cierre",
+      "start": 158.0375,
+      "end": 170.8,
+      "seconds": 12.762500000000017,
+      "solution_on_screen": false
+    }
+  ],
+  "verified": [
+    "Narration word boundaries match all 374 script words",
+    "Full H.264/AAC video decoded without errors",
+    "Duration below 180 seconds",
+    "More than 90 seconds of solution on screen"
+  ]
+}

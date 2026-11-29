@@ -3,7 +3,7 @@
   "job": "dboa3nk4148s73926edg",
   "backend": "ibm_fez",
   "status": "Completed",
-  "checked_utc": "2026-11-29T16:52:23.364299+00:00",
+  "checked_utc": "2026-11-29T17:41:57.971362+00:00",
   "operation": "GET existing job details; no new QPU job",
   "counts_source": "archived results, not refreshed by this check"
 }

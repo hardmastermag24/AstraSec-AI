@@ -16,10 +16,10 @@ def mascot_image(kind,animate=False):
 
 def render_header(section,show=True,animate=False):
     with st.container(horizontal=True,vertical_alignment='center',horizontal_alignment='distribute'):
-        st.image(str(ROOT/'astrasec-logo.svg'),width=220,alt='AstraSec AI · Evidencia, análisis y decisión')
+        st.image(str(ROOT/'astrasec-logo.svg'),width=192,alt='AstraSec AI · Evidencia, análisis y decisión')
         if show:
             kind=SECTIONS.get(section,'chat')
-            st.image(mascot_image(kind,animate),width=64,alt='Mascota ilustrativa del proyecto: '+MASCOTS[kind])
+            st.image(mascot_image(kind,animate),width=56,alt='Mascota ilustrativa del proyecto: '+MASCOTS[kind])
 
 def render_gallery(animate=False):
     with st.expander('Conoce las 16 mascotas del proyecto',on_change='rerun') as gallery:

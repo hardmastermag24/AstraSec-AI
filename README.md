@@ -2,16 +2,18 @@
 
 ## Entrega actual del 29 de noviembre de 2026
 
-**[Abrir la aplicación](https://astrasec-ai.streamlit.app/)** · **[Probar reportes y vulnerabilidades](https://astrasec-ai.streamlit.app/?section=Vulnerabilidades)** · **[Ver los tres videos](https://astrasec-ai.streamlit.app/?section=Videos+y+entrega)**
+**[Abrir la aplicación en celular o computadora](https://astrasec-ai.streamlit.app/?embed=true)** · **[Probar reportes y vulnerabilidades](https://astrasec-ai.streamlit.app/?section=Vulnerabilidades)** · **[Ver los tres videos](https://astrasec-ai.streamlit.app/?section=Videos+y+entrega)**
 
-Aplicación **1.3.0** · documentación **2.3** · **41 pruebas web aprobadas**.
+Aplicación **1.3.1** · documentación **2.4** · **41 pruebas web aprobadas**.
 
 - [Documento profesional PDF de 9 páginas](docs/entrega-ibm/final-2026-11-29/Documentacion/AstraSec_AI_Entrega_Final_IBM.pdf)
 - [Word editable](docs/entrega-ibm/final-2026-11-29/Documentacion/AstraSec_AI_Entrega_Final_IBM.docx)
 - [Paquete completo ZIP](https://raw.githubusercontent.com/hardmastermag24/AstraSec-AI/main/docs/entrega-ibm/AstraSec_AI_Entrega_IBM_Final_2026-11-29.zip)
 - [Índice de materiales y evidencias](docs/entrega-ibm/README.md)
 
-La web conserva el logo y las **16 mascotas** del proyecto. Se revisó en ventanas de móvil (390 px), tableta (768 px) y escritorio (1366 px), sin desbordamiento horizontal de la página. Las tablas tienen desplazamiento interno.
+La web conserva el logo y las **16 mascotas** del proyecto. La edición 1.3.1 reemplaza la barra lateral por un selector compacto y reduce títulos y espacios para celular. Las tablas mantienen desplazamiento interno. El objetivo es su uso desde Safari en iOS y Chrome en Android; la validación en dispositivos físicos sigue pendiente.
+
+**[Video final actualizado · 2 min 51 s](https://drive.google.com/file/d/1uBj_fUj8G22leYheygeYm9KpFoZvfq6z/view)**. Narración sintética mexicana continua, logos y mascotas originales, reportes, IBM Bob, Orchestrate y Quantum. Incluye 116 segundos de la solución en pantalla.
 
 **Prueba para cualquier persona:** ejemplo ficticio sin cuenta ni archivos propios, tarea de seguimiento, PDF y comprobación de comprensión opcional.
 
@@ -66,7 +68,7 @@ El archivo .env.example es una plantilla. La copia de entrega no contiene .env, 
 
 IBM Bob es obligatorio en el desarrollo del programa; watsonx es opcional según su guía. bob_sessions conserva tres capturas históricas. Este incremento se implementó con Codex; no se atribuye a Bob. Usar solo servicios habilitados, sin nuevas instancias ni ampliación IAM.
 
-Pendientes: revisión humana real, evaluación con usuarios, métricas de utilidad, constancias, video final y acceso del evaluador al prototipo y código. Repositorio público: https://github.com/hardmastermag24/AstraSec-AI. La edición web y la documentación final están enlazadas al inicio; el acceso a datos privados del laboratorio debe coordinarse por separado.
+Pendientes: revisión humana real, evaluación con usuarios, métricas de utilidad y constancias. Repositorio público: https://github.com/hardmastermag24/AstraSec-AI. La edición web y la documentación final están enlazadas al inicio; el acceso a datos privados del laboratorio debe coordinarse por separado.
 
 ## Demo y validación
 

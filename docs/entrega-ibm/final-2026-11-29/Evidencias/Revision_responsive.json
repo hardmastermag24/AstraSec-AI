@@ -1,12 +1,61 @@
 {
-  "app_version": "1.3.0",
+  "app_version": "1.3.1",
   "checked_on": "2026-11-29",
-  "method": "Revisión en navegador con ventanas de prueba; misma versión de código que la publicación.",
-  "viewports": [
-    {"width":390,"height":844,"document_width":390,"page_horizontal_overflow":false,"logo_and_mascot_visible":true,"sidebar_collapsible":true,"controls_wrap":true},
-    {"width":768,"height":1024,"document_width":768,"page_horizontal_overflow":false,"logo_and_mascot_visible":true},
-    {"width":1366,"height":900,"document_width":1366,"page_horizontal_overflow":false,"gallery_mascots_loaded":16}
+  "navigation": "Selector nativo compacto en el contenido; no hay barra lateral de navegación.",
+  "current_review": {
+    "screenshots": [
+      {
+        "width": 390,
+        "height": 844,
+        "scope": "Inicio público en modo embed",
+        "logo_and_mascot_visible": true,
+        "compact_navigation_visible": true,
+        "file": "Revision_movil_390.jpg"
+      }
+    ],
+    "dom_measurement": {
+      "outer_width": 909,
+      "document_width": 905,
+      "document_scroll_width": 905,
+      "page_horizontal_overflow": false
+    },
+    "functional": "Recorridos de ejemplo, importación Trivy, PDF, consulta Quantum, ayuda y reproducción de video; 41 pruebas web aprobadas."
+  },
+  "previous_review": {
+    "app_version": "1.3.0",
+    "checked_on": "2026-11-29",
+    "method": "Revisión en navegador con ventanas de prueba; misma versión de código que la publicación.",
+    "viewports": [
+      {
+        "width": 390,
+        "height": 844,
+        "document_width": 390,
+        "page_horizontal_overflow": false,
+        "logo_and_mascot_visible": true,
+        "sidebar_collapsible": true,
+        "controls_wrap": true
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "document_width": 768,
+        "page_horizontal_overflow": false,
+        "logo_and_mascot_visible": true
+      },
+      {
+        "width": 1366,
+        "height": 900,
+        "document_width": 1366,
+        "page_horizontal_overflow": false,
+        "gallery_mascots_loaded": 16
+      }
+    ],
+    "tables": "Las columnas se consultan mediante desplazamiento interno del componente.",
+    "limitation": "No constituye una prueba en todos los navegadores o dispositivos físicos."
+  },
+  "target_browsers": [
+    "Safari en iOS actualizado",
+    "Chrome en Android actualizado"
   ],
-  "tables": "Las columnas se consultan mediante desplazamiento interno del componente.",
-  "limitation": "No constituye una prueba en todos los navegadores o dispositivos físicos."
+  "limitation": "Las comprobaciones de tamaños y capturas no son pruebas en dispositivos físicos. La validación en iOS y Android reales queda pendiente."
 }
