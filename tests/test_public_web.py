@@ -49,14 +49,14 @@ def test_public_ui_flow_and_reset():
     from streamlit.testing.v1 import AppTest
     app=AppTest.from_file(str(WEB/'streamlit_app.py'),default_timeout=15).run()
     assert not app.exception
-    app.sidebar.radio[0].set_value('Revisar un equipo').run()
+    next(s for s in app.selectbox if s.key=='section').set_value('Revisar un equipo').run()
     next(b for b in app.button if b.label=='Ver resultado del ejemplo').click().run()
     assert not app.exception and app.session_state.result['demo']
     next(b for b in app.button if b.label=='Preparar informe').click().run()
     assert app.session_state.report_pdf.startswith(b'%PDF')
-    app.sidebar.radio[0].set_value('IBM Quantum').run()
+    next(s for s in app.selectbox if s.key=='section').set_value('IBM Quantum').run()
     assert not app.exception and any(m.value=='978/1024' for m in app.metric)
-    app.sidebar.radio[0].set_value('Revisar un equipo').run()
+    next(s for s in app.selectbox if s.key=='section').set_value('Revisar un equipo').run()
     next(b for b in app.button if b.label=='Borrar revisión y elegir otro equipo').click().run()
     assert not app.exception and app.session_state.result is None
     other=AppTest.from_file(str(WEB/'streamlit_app.py')).run()
@@ -80,7 +80,7 @@ def test_guided_flow_reports_actual_comprehension_and_isolates_sessions():
     other=AppTest.from_file(str(WEB/'streamlit_app.py')).run()
     assert 'guided_receipt' not in other.session_state
     assert not app.exception
-    app.sidebar.radio[0].set_value('Videos y entrega').run()
+    next(s for s in app.selectbox if s.key=='section').set_value('Videos y entrega').run()
     assert not app.exception and len(app.get('video'))==1
 
 
@@ -123,8 +123,7 @@ def test_quantum_placeholders_are_not_a_configured_connection():
 def test_quantum_missing_configuration_does_not_claim_live_connection():
     from streamlit.testing.v1 import AppTest
     app=AppTest.from_file(str(WEB/'streamlit_app.py')).run()
-    app.sidebar.radio[0].set_value('IBM Quantum').run()
+    next(s for s in app.selectbox if s.key=='section').set_value('IBM Quantum').run()
     assert not app.exception
     assert any('pendiente de configuración' in x.value for x in app.info)
     assert not any('IBM respondió' in x.value for x in app.success)
-

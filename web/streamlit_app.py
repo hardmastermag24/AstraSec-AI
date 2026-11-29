@@ -8,18 +8,15 @@ from guided import ANSWERS,comprehension_receipt
 from quantum_live import verify_job,configuration_ready,QuantumConnectionError
 from branding import ROOT as BRAND,render_header,render_gallery
 
-st.set_page_config(page_title='AstraSec AI',page_icon=':material/shield:',layout='centered',initial_sidebar_state='auto')
-st.logo(str(BRAND/'astrasec-logo.svg'),size='large',icon_image=str(BRAND/'astrasec-mark.svg'),link='https://astrasec-ai.streamlit.app/')
+st.set_page_config(page_title='AstraSec AI',page_icon=':material/shield:',layout='centered',initial_sidebar_state='collapsed')
 for key,value in {'result':None,'step':1,'upload_nonce':0}.items():
     if key not in st.session_state:st.session_state[key]=value
-with st.sidebar:
-    section=st.radio('Abrir',['Prueba guiada','Vulnerabilidades','Revisar un equipo','IBM Quantum','Videos y entrega','Cómo funciona'],key='section',bind='query-params')
-    st.caption('Edición web · 1.3.0')
-    with st.expander('Identidad visual'):
-        show_mascots=st.toggle('Mostrar mascotas',value=True,key='show_mascots')
-        animate_mascots=st.toggle('Animar mascotas',value=True,key='animate_mascots',disabled=not show_mascots)
-    st.link_button('Código del proyecto','https://github.com/hardmastermag24/AstraSec-AI')
-render_header(section,show_mascots,animate_mascots)
+brand_header=st.container()
+section=st.selectbox('¿Qué quieres hacer?',['Prueba guiada','Vulnerabilidades','Revisar un equipo','IBM Quantum','Videos y entrega','Cómo funciona'],key='section',bind='query-params')
+show_mascots=st.session_state.get('show_mascots',True)
+animate_mascots=st.session_state.get('animate_mascots',True)
+with brand_header:
+    render_header(section,show_mascots,animate_mascots)
 
 if section=='Prueba guiada':
     st.title('Comprueba qué revisar en tus equipos')
@@ -117,12 +114,12 @@ elif section=='IBM Quantum':
 elif section=='Videos y entrega':
     st.title('Conoce el proyecto y pruébalo')
     st.write('Elige una explicación breve o la presentación completa. Después abre Prueba guiada para hacer el recorrido tú mismo.')
-    videos={'Prueba rápida · 57 s':'AstraSec_Prueba_Rapida','Presentación · 2 min 41 s':'AstraSec_Presentacion_IBM_2026','Ejemplos y reportes · 1 min 3 s':'AstraSec_Ejemplos_y_Reportes'}
-    selection=st.segmented_control('Video',list(videos),default='Prueba rápida · 57 s',wrap=True)
+    videos={'Presentación · menos de 3 min':'AstraSec_Presentacion_IBM_2026','Prueba rápida · 57 s':'AstraSec_Prueba_Rapida','Ejemplos y reportes · 1 min 3 s':'AstraSec_Ejemplos_y_Reportes'}
+    selection=st.segmented_control('Video',list(videos),default='Presentación · menos de 3 min',wrap=True)
     name=videos.get(selection,'AstraSec_Prueba_Rapida')
     media=Path(__file__).parent/'media'
     st.video(media/(name+'.mp4'),subtitles=media/(name+'.srt'),alt='Recorrido narrado en español por AstraSec y su conexión de lectura con IBM Quantum')
-    st.caption('Narración sintética local. Montaje con capturas reales; la apertura conceptual de la presentación se creó con Google Flow.')
+    st.caption('Montajes narrados con capturas reales de ejecución. Los videos usan voces sintéticas; sus archivos de entrega describen la edición y narración.')
     base='https://raw.githubusercontent.com/hardmastermag24/AstraSec-AI/main/docs/entrega-ibm/final-2026-11-29/'
     st.link_button('Descargar documentación final PDF',base+'Documentacion/AstraSec_AI_Entrega_Final_IBM.pdf',type='primary')
     st.link_button('Ver todos los materiales','https://github.com/hardmastermag24/AstraSec-AI/tree/main/docs/entrega-ibm')
@@ -186,4 +183,9 @@ else:
             for k in ('result','report_pdf','report_json'):st.session_state.pop(k,None)
             st.session_state.upload_nonce+=1;st.rerun()
 st.divider()
+with st.popover('Opciones de vista',icon=':material/tune:'):
+    st.toggle('Mostrar mascotas',value=True,key='show_mascots')
+    st.toggle('Animar mascotas',value=True,key='animate_mascots',disabled=not st.session_state.get('show_mascots',True))
+    st.caption('Edición web · 1.3.1')
+st.link_button('Código y documentación','https://github.com/hardmastermag24/AstraSec-AI',icon=':material/code:')
 st.caption('AstraSec AI · Evidencia y decisiones de seguimiento. Sin ejecución de comandos ni certificación de seguridad.')

@@ -5,6 +5,9 @@ backgroundColor = "#ffffff"
 secondaryBackgroundColor = "#f1f5f9"
 textColor = "#14283f"
 font = "sans serif"
+headingFontSizes = ["2rem", "1.6rem", "1.3rem", "1.1rem", "1rem", "0.9rem"]
+paddingTop = "1rem"
+paddingBottom = "3rem"
 
 [server]
 maxUploadSize = 5
@@ -13,3 +16,6 @@ enableCORS = true
 
 [browser]
 gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
