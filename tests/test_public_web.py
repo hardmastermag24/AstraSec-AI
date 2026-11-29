@@ -47,8 +47,9 @@ def test_report_is_pdf_and_escapes_text():
 
 def test_public_ui_flow_and_reset():
     from streamlit.testing.v1 import AppTest
-    app=AppTest.from_file(str(WEB/'streamlit_app.py')).run(timeout=15)
+    app=AppTest.from_file(str(WEB/'streamlit_app.py'),default_timeout=15).run()
     assert not app.exception
+    app.sidebar.radio[0].set_value('Revisar un equipo').run()
     next(b for b in app.button if b.label=='Ver resultado del ejemplo').click().run()
     assert not app.exception and app.session_state.result['demo']
     next(b for b in app.button if b.label=='Preparar informe').click().run()
@@ -60,3 +61,62 @@ def test_public_ui_flow_and_reset():
     assert not app.exception and app.session_state.result is None
     other=AppTest.from_file(str(WEB/'streamlit_app.py')).run()
     assert other.session_state.result is None
+
+
+def test_guided_flow_reports_actual_comprehension_and_isolates_sessions():
+    from streamlit.testing.v1 import AppTest
+    app=AppTest.from_file(str(WEB/'streamlit_app.py')).run()
+    next(b for b in app.button if b.label=='Empezar prueba guiada').click().run()
+    next(b for b in app.button if b.label=='Crear mi informe de ejemplo').click().run()
+    assert not app.exception and app.session_state.guided_pdf.startswith(b'%PDF')
+    next(b for b in app.button if b.label=='Ver mi comprobación').click().run()
+    assert 'guided_receipt' not in app.session_state
+    from guided import ANSWERS
+    next(r for r in app.radio if r.label=='¿Qué conviene hacer después?').set_value(ANSWERS[0])
+    next(r for r in app.radio if r.label=='¿Qué demuestra esta prueba?').set_value('Que mi computadora personal ya fue revisada')
+    next(b for b in app.button if b.label=='Ver mi comprobación').click().run()
+    assert app.session_state.guided_receipt['correct_answers']==1
+    assert app.session_state.guided_receipt['elapsed_seconds']>=0
+    other=AppTest.from_file(str(WEB/'streamlit_app.py')).run()
+    assert 'guided_receipt' not in other.session_state
+    assert not app.exception
+
+
+def test_quantum_connection_is_read_only_and_sanitizes_return():
+    from quantum_live import verify_job,JOB_ID
+    class Response:
+        status_code=200
+        def __init__(self,data):self.data=data
+        def json(self):return self.data
+    class Client:
+        def __init__(self):self.calls=[]
+        def post(self,url,**kwargs):
+            self.calls.append(('POST',url,kwargs));return Response({'access_token':'PRIVATE_BEARER'})
+        def get(self,url,**kwargs):
+            self.calls.append(('GET',url,kwargs));return Response({'id':JOB_ID,'backend':'ibm_fez','state':{'status':'Completed'},'tags':['PRIVATE_TAG'],'params':{'secret':'PRIVATE_PARAM'}})
+    client=Client();r=verify_job('PRIVATE_APIKEY','PRIVATE_CRN',transport=client)
+    assert r['connection']=='verified_live'
+    assert 'PRIVATE' not in json.dumps(r)
+    assert client.calls[0][1]=='https://iam.cloud.ibm.com/identity/token'
+    assert client.calls[1][1].endswith('/jobs/'+JOB_ID)
+    assert client.calls[1][2]['params']=={'exclude_params':'true'}
+    assert all(c[2]['allow_redirects'] is False for c in client.calls)
+
+
+def test_quantum_does_not_leak_provider_error_or_follow_arbitrary_endpoint():
+    from quantum_live import verify_job,QuantumConnectionError
+    class Client:
+        def post(self,*args,**kwargs):raise __import__('requests').RequestException('secret PRIVATE_APIKEY')
+    with pytest.raises(QuantumConnectionError) as error:verify_job('PRIVATE_APIKEY','PRIVATE_CRN',transport=Client())
+    assert 'PRIVATE' not in str(error.value)
+    with pytest.raises(QuantumConnectionError):verify_job('key','crn','https://evil.invalid',transport=Client())
+
+
+def test_quantum_missing_configuration_does_not_claim_live_connection():
+    from streamlit.testing.v1 import AppTest
+    app=AppTest.from_file(str(WEB/'streamlit_app.py')).run()
+    app.sidebar.radio[0].set_value('IBM Quantum').run()
+    assert not app.exception
+    assert any('pendiente de configuración' in x.value for x in app.info)
+    assert not any('IBM respondió' in x.value for x in app.success)
+

@@ -1,24 +1,96 @@
 """Public, session-isolated edition. Intentionally imports no private lab modules."""
 from pathlib import Path
-import sys,json
+import sys,json,time
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import streamlit as st
 from review import PROFILES,analyze,demo_zip,pdf_report
+from guided import ANSWERS,comprehension_receipt
+from quantum_live import verify_job,QuantumConnectionError
 
 st.set_page_config(page_title='AstraSec AI',page_icon=':material/shield:',layout='centered')
 for key,value in {'result':None,'step':1,'upload_nonce':0}.items():
     if key not in st.session_state:st.session_state[key]=value
 with st.sidebar:
     st.title('AstraSec AI')
-    section=st.radio('Abrir',['Revisar un equipo','IBM Quantum','Cómo funciona'],key='section')
-    st.caption('Edición web · 1.0.0')
+    section=st.radio('Abrir',['Prueba guiada','Revisar un equipo','IBM Quantum','Cómo funciona'],key='section',bind='query-params')
+    st.caption('Edición web · 1.1.0')
     st.link_button('Código del proyecto','https://github.com/hardmastermag24/AstraSec-AI')
 
-if section=='IBM Quantum':
+if section=='Prueba guiada':
+    st.title('Entiende qué revisar antes de cambiar la seguridad')
+    st.write('Prueba AstraSec sin conocimientos técnicos, sin cuenta y sin subir archivos. En unos minutos obtendrás un informe de ejemplo.')
+    st.caption('1 Prueba un caso  →  2 Elige el siguiente paso  →  3 Descarga tu informe')
+    with st.container(border=True):
+        st.subheader('Tu caso: una pequeña empresa')
+        st.write('La empresa quiere preparar sus sistemas para el futuro. Tú debes averiguar qué hay instalado y pedir al responsable técnico que confirme qué se usa. No necesitas cambiar nada en los equipos.')
+        if st.button('Empezar prueba guiada',type='primary',icon=':material/play_arrow:'):
+            for key in ('guided_pdf','guided_receipt'):
+                st.session_state.pop(key,None)
+            st.session_state.guided_started=time.monotonic()
+            st.session_state.guided_result=analyze(demo_zip('Ubuntu'),'Ubuntu',True)
+    if st.session_state.get('guided_result'):
+        result=st.session_state.guided_result
+        st.subheader('Encontramos tres capacidades en el ejemplo')
+        st.info('Son nombres de tecnologías que el equipo dice admitir. Todavía no sabemos si se usan en un servicio real. Este caso es ficticio.')
+        with st.container(border=True):
+            st.write('**Qué comprobamos:** los 12 archivos del ejemplo coinciden con su lista de control.')
+            st.write('**Qué harías ahora:** pedir al responsable que confirme su uso y preparar una prueba aislada antes de cambiar un servicio.')
+            st.caption('Esto no es un análisis de virus ni un certificado de que el equipo es seguro.')
+        with st.expander('Quiero ver el detalle técnico'):
+            st.dataframe(result['observaciones'],hide_index=True,alt='Tres capacidades del ejemplo y sus archivos de origen')
+        st.subheader('Deja una tarea para el equipo')
+        with st.form('guided_decision'):
+            owner=st.text_input('Responsable o alias opcional',max_chars=120,help='Puedes dejarlo vacío; no incluyas datos confidenciales.')
+            decision=st.selectbox('Siguiente paso',['Solicitar más evidencia','Preparar prueba aislada','Pendiente'])
+            if st.form_submit_button('Crear mi informe de ejemplo',type='primary'):
+                st.session_state.guided_pdf=pdf_report(result,owner,decision)
+        if st.session_state.get('guided_pdf'):
+            st.success('Informe de ejemplo preparado. Descárgalo para compartir la tarea.')
+            st.download_button('Descargar mi informe PDF',st.session_state.guided_pdf,file_name='AstraSec_prueba_guiada.pdf',mime='application/pdf',type='primary')
+            st.subheader('Comprueba lo que entendiste')
+            st.caption('Opcional. Dos preguntas y una valoración; el resultado solo se conserva en tu sesión. La duración incluye pausas y lectura.')
+            with st.form('guided_check'):
+                action=st.radio('¿Qué conviene hacer después?',['Cambiar la seguridad de todos los equipos inmediatamente',ANSWERS[0],'Dar por terminado el trabajo porque no hay riesgos'],index=None)
+                meaning=st.radio('¿Qué demuestra esta prueba?',['Que mi computadora personal ya fue revisada',ANSWERS[1],'Que IBM Quantum ha roto el cifrado de la empresa'],index=None)
+                ease=st.select_slider('¿Qué tan fácil fue completar la prueba?',options=[1,2,3,4,5],value=3,help='1: difícil · 5: muy fácil')
+                checked=st.form_submit_button('Ver mi comprobación')
+            if checked:
+                if action is None or meaning is None:st.warning('Responde las dos preguntas para comprobar tu comprensión.')
+                else:st.session_state.guided_receipt=comprehension_receipt(action,meaning,time.monotonic()-st.session_state.guided_started,ease)
+            if st.session_state.get('guided_receipt'):
+                receipt=st.session_state.guided_receipt
+                st.write(f"Comprensión: {receipt['correct_answers']} de 2 respuestas correctas.")
+                st.write('El siguiente paso es confirmar el uso con el responsable. El resultado corresponde a un ejemplo ficticio.')
+                st.download_button('Descargar comprobación de la prueba',json.dumps(receipt,ensure_ascii=False,indent=2),file_name='AstraSec_comprobacion_personal.json',mime='application/json')
+    st.link_button('Ver los experimentos de IBM Quantum','https://astrasec-ai.streamlit.app/?section=IBM+Quantum')
+    st.link_button('Documentación para evaluar el proyecto','https://github.com/hardmastermag24/AstraSec-AI/tree/main/docs/entrega-ibm')
+elif section=='IBM Quantum':
     st.title('IBM Quantum')
     st.write('Explora los resultados que ya obtuvimos en hardware cuántico y compáralos con un control independiente.')
     st.link_button('Abrir IBM Quantum','https://quantum.cloud.ibm.com/',type='primary',icon=':material/open_in_new:')
     st.caption('El portal se abre por separado y puede pedir tu cuenta IBM. Aquí no se envían trabajos nuevos.')
+    st.subheader('Comprobar conexión actual')
+    try:cfg=dict(st.secrets.get('ibm_quantum',{}))
+    except FileNotFoundError:cfg={}
+    configured=bool(cfg.get('api_key') and cfg.get('instance_crn'))
+    if configured:
+        st.caption('Consulta de lectura al experimento existente, con caché de diez minutos. Los conteos de abajo siguen siendo históricos.')
+        @st.cache_data(ttl=600,max_entries=1,show_spinner=False)
+        def live_check():
+            try:return {'evidence':verify_job(cfg['api_key'],cfg['instance_crn'],cfg.get('region','us-east'))}
+            except QuantumConnectionError as error:return {'error':str(error)}
+        if st.button('Comprobar conexión con IBM Quantum',type='primary'):
+            with st.spinner('Consultando IBM Quantum…'):st.session_state.quantum_check=live_check()
+        if st.session_state.get('quantum_check'):
+            check=st.session_state.quantum_check
+            if check.get('error'):st.warning(check['error'])
+            else:
+                evidence=check['evidence']
+                st.success('IBM respondió a la consulta del experimento: '+evidence['status'])
+                st.caption('Comprobado UTC: '+evidence['checked_utc'])
+                st.download_button('Descargar comprobante de conexión',json.dumps(evidence,indent=2),file_name='AstraSec_conexion_IBM.json',mime='application/json')
+    else:
+        st.info('Acceso API pendiente de configuración por el administrador. Los resultados archivados de abajo sí están disponibles. Abrir el portal no equivale a una conexión API activa.')
     q=json.loads((Path(__file__).parent/'quantum_summary.json').read_text(encoding='utf-8'))
     st.subheader('Resultados archivados')
     a,b=st.columns(2)
@@ -72,7 +144,7 @@ else:
         a.metric('Equipo',result['equipo']);b.metric('Archivos utilizables',f"{sum(q['Estado']=='Utilizable' for q in result['calidad'])}/{len(result['calidad'])}");c.metric('Observaciones',len(result['observaciones']))
         st.write(result['siguiente_paso'])
         st.caption(result['limite'])
-        with st.expander('Ver capacidades y fuentes',expanded=True):
+        with st.expander('Ver capacidades y fuentes',expanded=False):
             if result['observaciones']:st.dataframe(result['observaciones'],hide_index=True,alt='Capacidades enumeradas y archivo y línea de origen')
             else:st.info('No se identificaron capacidades en las salidas utilizables. Esto no demuestra ausencia en el equipo.')
         with st.expander('Ver calidad de los archivos'):st.dataframe(result['calidad'],hide_index=True,alt='Archivos utilizables y comprobaciones por revisar')
@@ -93,3 +165,4 @@ else:
             st.session_state.upload_nonce+=1;st.rerun()
 st.divider()
 st.caption('AstraSec AI · Evidencia y decisiones de seguimiento. Sin ejecución de comandos ni certificación de seguridad.')
+
