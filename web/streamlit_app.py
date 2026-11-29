@@ -1,11 +1,11 @@
 """Public, session-isolated edition. Intentionally imports no private lab modules."""
 from pathlib import Path
-import sys,json,time
+import sys,json,time,hashlib
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import streamlit as st
 from review import PROFILES,analyze,demo_zip,pdf_report
 from guided import ANSWERS,comprehension_receipt
-from quantum_live import verify_job,QuantumConnectionError
+from quantum_live import verify_job,configuration_ready,QuantumConnectionError
 
 st.set_page_config(page_title='AstraSec AI',page_icon=':material/shield:',layout='centered')
 for key,value in {'result':None,'step':1,'upload_nonce':0}.items():
@@ -72,15 +72,16 @@ elif section=='IBM Quantum':
     st.subheader('Comprobar conexión actual')
     try:cfg=dict(st.secrets.get('ibm_quantum',{}))
     except FileNotFoundError:cfg={}
-    configured=bool(cfg.get('api_key') and cfg.get('instance_crn'))
+    configured=configuration_ready(cfg)
     if configured:
         st.caption('Consulta de lectura al experimento existente, con caché de diez minutos. Los conteos de abajo siguen siendo históricos.')
         @st.cache_data(ttl=600,max_entries=1,show_spinner=False)
-        def live_check():
+        def live_check(config_revision):
             try:return {'evidence':verify_job(cfg['api_key'],cfg['instance_crn'],cfg.get('region','us-east'))}
             except QuantumConnectionError as error:return {'error':str(error)}
         if st.button('Comprobar conexión con IBM Quantum',type='primary'):
-            with st.spinner('Consultando IBM Quantum…'):st.session_state.quantum_check=live_check()
+            revision=hashlib.sha256(json.dumps(cfg,sort_keys=True).encode()).hexdigest()
+            with st.spinner('Consultando IBM Quantum…'):st.session_state.quantum_check=live_check(revision)
         if st.session_state.get('quantum_check'):
             check=st.session_state.quantum_check
             if check.get('error'):st.warning(check['error'])

@@ -94,7 +94,7 @@ def test_quantum_connection_is_read_only_and_sanitizes_return():
             self.calls.append(('POST',url,kwargs));return Response({'access_token':'PRIVATE_BEARER'})
         def get(self,url,**kwargs):
             self.calls.append(('GET',url,kwargs));return Response({'id':JOB_ID,'backend':'ibm_fez','state':{'status':'Completed'},'tags':['PRIVATE_TAG'],'params':{'secret':'PRIVATE_PARAM'}})
-    client=Client();r=verify_job('PRIVATE_APIKEY','PRIVATE_CRN',transport=client)
+    client=Client();r=verify_job('PRIVATE_APIKEY_1234567890123','crn:v1:bluemix:public:quantum-computing:us-east:a/test-account:test-instance::',transport=client)
     assert r['connection']=='verified_live'
     assert 'PRIVATE' not in json.dumps(r)
     assert client.calls[0][1]=='https://iam.cloud.ibm.com/identity/token'
@@ -107,9 +107,15 @@ def test_quantum_does_not_leak_provider_error_or_follow_arbitrary_endpoint():
     from quantum_live import verify_job,QuantumConnectionError
     class Client:
         def post(self,*args,**kwargs):raise __import__('requests').RequestException('secret PRIVATE_APIKEY')
-    with pytest.raises(QuantumConnectionError) as error:verify_job('PRIVATE_APIKEY','PRIVATE_CRN',transport=Client())
+    with pytest.raises(QuantumConnectionError) as error:verify_job('PRIVATE_APIKEY_1234567890123','crn:v1:bluemix:public:quantum-computing:us-east:a/test-account:test-instance::',transport=Client())
     assert 'PRIVATE' not in str(error.value)
     with pytest.raises(QuantumConnectionError):verify_job('key','crn','https://evil.invalid',transport=Client())
+
+
+def test_quantum_placeholders_are_not_a_configured_connection():
+    from quantum_live import configuration_ready
+    assert not configuration_ready({'api_key':'PEGA_AQUI_TU_CLAVE_IBM_QUANTUM','instance_crn':'PEGA_AQUI_EL_CRN_DE_TU_INSTANCIA'})
+    assert not configuration_ready({'api_key':'x'*44,'instance_crn':'crn:v1:bluemix:public:quantum-computing:eu-de:a/account:instance::','region':'us-east'})
 
 
 def test_quantum_missing_configuration_does_not_claim_live_connection():
