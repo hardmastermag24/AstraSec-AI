@@ -2,7 +2,7 @@
 
 Aplicación pública: https://astrasec-ai.streamlit.app/
 
-Versión 1.1.0. La portada abre una prueba guiada para personas sin conocimientos
+Versión 1.2.0. La portada abre una prueba guiada para personas sin conocimientos
 técnicos: ejemplo ficticio, tarea de seguimiento, informe PDF y comprobación
 opcional de dos preguntas. Cada persona puede descargar su autoinforme de
 comprensión, tiempo de sesión y facilidad; no se publica ni se agrega a una base.
@@ -18,8 +18,9 @@ Despliegue: Streamlit Community Cloud, repositorio hardmastermag24/AstraSec-AI,
 rama main, entrada web/streamlit_app.py; entorno desplegado con Python 3.14.
 La prueba guiada y los resultados archivados funcionan sin claves de IBM.
 
-La edición web no importa los módulos privados de laboratorio, no utiliza
-SQLite ni ejecuta comandos. La revisión de capturas no llama a servicios externos. Las cargas pasan
+La edición web no importa los módulos privados de laboratorio. El nuevo módulo
+Vulnerabilidades abre un catálogo SQLite de referencia en modo lectura; los reportes
+de visitantes quedan en su sesión. No ejecuta comandos. La revisión de capturas no llama a servicios externos. Las cargas pasan
 al servidor del proveedor y se procesan en memoria de la sesión; por ello no
 se debe usar este despliegue público para material confidencial.
 
@@ -27,6 +28,16 @@ Los ZIP requieren manifest.json y los nombres del perfil AstraSec. Se limita
 el tamaño comprimido y descomprimido a 5 MB, se rechazan rutas, duplicados,
 enlaces, cifrado, archivos extra, perfiles incompatibles y hashes distintos.
 El resultado identifica capacidades enumeradas, no uso efectivo ni vulnerabilidad.
+
+### Reportes de vulnerabilidades y ejemplos
+
+[Abrir el módulo](https://astrasec-ai.streamlit.app/?section=Vulnerabilidades).
+Admite inventarios AstraSec JSON/CSV y reportes Trivy JSON SchemaVersion 2.
+Incluye cinco archivos de ejemplo, captura manual de versiones y exportación PDF/JSON.
+El catálogo tiene tres avisos oficiales reales y reglas de versiones upstream.
+No escanea equipos, no prueba explotación y no declara seguros los registros sin coincidencias.
+Los paquetes de distribuciones y CVE fuera del catálogo quedan por contrastar.
+Ver [formatos, ejemplos y mantenimiento del catálogo](examples/README.md).
 
 El resumen IBM Quantum contiene conteos históricos verificados; se excluyen
 identificadores de cuenta, capturas del portal, credenciales y archivos privados.
@@ -63,4 +74,3 @@ Este es un despliegue de demostración pública, no una plataforma multiusuario
 con historial persistente, autenticación empresarial o SLA. Para producción
 con expedientes confidenciales se requiere hosting privado, OIDC, base de datos
 gestionada, gestión de secretos, respaldos y validación del entorno.
-

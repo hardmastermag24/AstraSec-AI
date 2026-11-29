@@ -12,8 +12,8 @@ for key,value in {'result':None,'step':1,'upload_nonce':0}.items():
     if key not in st.session_state:st.session_state[key]=value
 with st.sidebar:
     st.title('AstraSec AI')
-    section=st.radio('Abrir',['Prueba guiada','Revisar un equipo','IBM Quantum','Videos y entrega','Cómo funciona'],key='section',bind='query-params')
-    st.caption('Edición web · 1.1.0')
+    section=st.radio('Abrir',['Prueba guiada','Vulnerabilidades','Revisar un equipo','IBM Quantum','Videos y entrega','Cómo funciona'],key='section',bind='query-params')
+    st.caption('Edición web · 1.2.0')
     st.link_button('Código del proyecto','https://github.com/hardmastermag24/AstraSec-AI')
 
 if section=='Prueba guiada':
@@ -64,6 +64,9 @@ if section=='Prueba guiada':
                 st.download_button('Descargar comprobación de la prueba',json.dumps(receipt,ensure_ascii=False,indent=2),file_name='AstraSec_comprobacion_personal.json',mime='application/json')
     st.link_button('Ver los experimentos de IBM Quantum','https://astrasec-ai.streamlit.app/?section=IBM+Quantum')
     st.link_button('Documentación para evaluar el proyecto','https://github.com/hardmastermag24/AstraSec-AI/tree/main/docs/entrega-ibm')
+elif section=='Vulnerabilidades':
+    from runpy import run_path
+    run_path(str(Path(__file__).parent/'vulnerabilities_ui.py'))
 elif section=='IBM Quantum':
     st.title('IBM Quantum')
     st.write('Explora los resultados que ya obtuvimos en hardware cuántico y compáralos con un control independiente.')
@@ -177,4 +180,3 @@ else:
             st.session_state.upload_nonce+=1;st.rerun()
 st.divider()
 st.caption('AstraSec AI · Evidencia y decisiones de seguimiento. Sin ejecución de comandos ni certificación de seguridad.')
-
