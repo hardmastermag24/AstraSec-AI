@@ -1,38 +1,52 @@
-# Entrega final de AstraSec AI para IBM
+# Entrega de AstraSec AI para el programa IBM
 
-Actualización del **29 de noviembre de 2026**, versión documental **2.1**. Informe final de ocho páginas y materiales para probar la aplicación, explicar el proyecto y revisar sus evidencias.
+Actualización del **29 de noviembre de 2026**: aplicación **1.3.0**, documento **2.3** de **9 páginas** y paquete completo con videos, ejemplos, catálogo y evidencias.
 
-**[Abrir la aplicación](https://astrasec-ai.streamlit.app/)** · **[Ver los dos videos](https://astrasec-ai.streamlit.app/?section=Videos+y+entrega)**
+**[Abrir la aplicación](https://astrasec-ai.streamlit.app/)** · **[Probar vulnerabilidades y reportes](https://astrasec-ai.streamlit.app/?section=Vulnerabilidades)** · **[Ver los tres videos](https://astrasec-ai.streamlit.app/?section=Videos+y+entrega)**
 
-## Descargar la entrega actual
+## Descargar
 
-- [Documento final PDF](final-2026-11-29/Documentacion/AstraSec_AI_Entrega_Final_IBM.pdf)
+- [Informe profesional PDF](final-2026-11-29/Documentacion/AstraSec_AI_Entrega_Final_IBM.pdf)
 - [Word editable](final-2026-11-29/Documentacion/AstraSec_AI_Entrega_Final_IBM.docx)
-- [Paquete completo ZIP con videos y evidencias](AstraSec_AI_Entrega_IBM_Final_2026-11-29.zip)
-- [Índice de todos los materiales](final-2026-11-29/README.md)
-- [Presentación de 2 min 41 s en MP4](final-2026-11-29/Videos/AstraSec_Presentacion_IBM_2026.mp4)
-- [Prueba rápida de 57 s en MP4](final-2026-11-29/Videos/AstraSec_Prueba_Rapida.mp4)
+- [Paquete completo ZIP](https://raw.githubusercontent.com/hardmastermag24/AstraSec-AI/main/docs/entrega-ibm/AstraSec_AI_Entrega_IBM_Final_2026-11-29.zip)
+- [Índice de todos los archivos](final-2026-11-29/README.md)
 
-## Hacer una prueba sin conocimientos técnicos
+## Hacer una prueba breve
 
-1. Abre la aplicación y pulsa **Empezar prueba guiada**.
-2. Lee qué se encontró y elige un siguiente paso.
-3. Crea y descarga tu informe de ejemplo.
+1. En la portada, pulsa **Empezar prueba guiada**.
+2. Lee el resultado, elige el siguiente paso y crea tu informe.
+3. Descarga el PDF y, si quieres, responde las dos preguntas de comprensión.
 
-Opcionalmente responde dos preguntas para comprobar qué entendiste y descarga tu resultado. Es un caso ficticio; no revisa la computadora del visitante. [Guía para compartir](final-2026-11-29/Guia_para_probar.txt) y [plantilla para observar participantes](final-2026-11-29/Observacion_usuarios_plantilla.csv). La prueba con participantes externos aún debe realizarse.
+Es un ejemplo ficticio y no revisa la computadora del visitante. La prueba con participantes externos sigue pendiente.
 
-## Verificar IBM Quantum
+## Cargar reportes y probar la base de referencia
 
-En la sección **IBM Quantum**, pulsa **Comprobar conexión con IBM Quantum**. La consulta autenticada de lectura respondió `Completed` para `dboa3nk4148s73926edg` en `ibm_fez`. [Comprobante del 29 de noviembre](final-2026-11-29/Evidencias/Conexion_IBM_Quantum.json). La consulta usa caché de diez minutos. Los conteos son archivados; no envía trabajos nuevos ni demuestra que RSA se haya roto o que un sistema sea seguro.
+Abre **Vulnerabilidades** y elige un caso o carga un reporte. [Descarga cinco ejemplos](../../web/examples/AstraSec_Ejemplos_Vulnerabilidades.zip) y consulta [formatos y mantenimiento](../../web/examples/README.md). Admite inventarios AstraSec JSON/CSV y Trivy JSON SchemaVersion 2. Incluye [tres informes PDF/JSON de muestra](final-2026-11-29/Informes_ejemplo).
 
-## Evidencia técnica
+La base SQLite contiene tres CVE reales con fuente oficial. El inventario de ejemplo produce tres posibles afectaciones; el caso con primeras correcciones históricas produce cero coincidencias para esos tres avisos; el reporte Trivy muestra dos coincidencias y dos hallazgos por contrastar. No es un catálogo completo ni una prueba de explotación. Las versiones de distribuciones requieren contrastar los parches del proveedor.
 
-- [19 pruebas web del 29 de noviembre](final-2026-11-29/Evidencias/Pruebas_web_19.xml)
+## Videos
+
+- [Presentación · 2 min 41 s](final-2026-11-29/Videos/AstraSec_Presentacion_IBM_2026.mp4)
+- [Prueba rápida · 57 s](final-2026-11-29/Videos/AstraSec_Prueba_Rapida.mp4)
+- [Ejemplos y reportes · 1 min 3 s](final-2026-11-29/Videos/AstraSec_Ejemplos_y_Reportes.mp4)
+
+Todos tienen narración y subtítulos. El reproductor está integrado en la aplicación.
+
+## Logo mascotas y diseño adaptable
+
+La aplicación reutiliza el logo original y sus 16 mascotas. El menú **Identidad visual** permite ocultarlas o pausar sus movimientos; **Cómo funciona** muestra la colección. [Archivos de identidad](final-2026-11-29/Identidad_visual/README.md) y [registro responsive](final-2026-11-29/Evidencias/Revision_responsive.json). Se revisaron 390 × 844, 768 × 1024 y 1366 × 900 píxeles; es una comprobación de ventanas, no de todos los dispositivos físicos.
+
+## IBM Quantum y validación
+
+La consulta de lectura respondió `Completed` para el experimento `dboa3nk4148s73926edg` en `ibm_fez`. [Comprobante](final-2026-11-29/Evidencias/Conexion_IBM_Quantum.json). El botón de conexión usa caché de diez minutos; los conteos son archivados y no ejecuta nuevos trabajos.
+
+- [41 pruebas web aprobadas](final-2026-11-29/Evidencias/Pruebas_web_41.xml)
 - [167 pruebas de laboratorio del 28 de noviembre](final-2026-11-29/Evidencias/Pruebas_laboratorio_167_20261128.xml)
-- [Integridad SHA-256 de los materiales](final-2026-11-29/SHA256.json)
+- [Manifiesto SHA-256](final-2026-11-29/SHA256.json)
 
-El alojamiento gratuito puede dormir por inactividad. Si aparece esa pantalla, pulsa el botón para reactivarlo y espera el arranque. Los videos y el PDF permiten mostrar el proyecto sin depender de una sesión activa. La operación empresarial con expedientes confidenciales requiere las etapas y controles descritos en el informe.
+El alojamiento gratuito puede dormir por inactividad. Si aparece ese aviso, pulsa el botón para reactivarlo y espera el arranque. Para información confidencial se requiere un despliegue privado aprobado.
 
-## Documentación ampliada anterior
+## Antecedente técnico
 
-La edición integral del **28 de noviembre**, versión **2.0**, se conserva como antecedente técnico de 17 páginas: [PDF](AstraSec_AI_Documentacion_Integral_IBM.pdf), [Word](AstraSec_AI_Documentacion_Integral_IBM.docx) y [ZIP de esa edición](AstraSec_AI_Entrega_IBM_Integral_2026-11-28.zip). La actualización 2.1 documenta el nuevo recorrido, la conexión API y los videos actuales.
+La documentación integral del **28 de noviembre**, versión **2.0**, queda como antecedente ampliado de 17 páginas: [PDF](AstraSec_AI_Documentacion_Integral_IBM.pdf) y [Word](AstraSec_AI_Documentacion_Integral_IBM.docx). La entrega 2.3 incorpora los reportes, ejemplos, identidad visual, revisión responsive y conexión API actuales.

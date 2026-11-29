@@ -1,0 +1,25 @@
+{
+  "schema": "astrasec-inventory-v1",
+  "synthetic": true,
+  "note": "Son primeras correcciones históricas de los tres CVE del catálogo, no versiones recomendadas ni prueba de seguridad actual.",
+  "packages": [
+    {
+      "ecosystem": "Maven",
+      "package": "org.apache.logging.log4j:log4j-core",
+      "version": "2.15.0",
+      "asset": "APP-DEMO-01"
+    },
+    {
+      "ecosystem": "upstream",
+      "package": "openssl",
+      "version": "3.0.7",
+      "asset": "TLS-DEMO-02"
+    },
+    {
+      "ecosystem": "PyPI",
+      "package": "django",
+      "version": "4.2.5",
+      "asset": "WEB-DEMO-03"
+    }
+  ]
+}

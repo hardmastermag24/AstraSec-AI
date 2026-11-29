@@ -1,0 +1,15 @@
+.astra-mascots.am-animated .am-float{animation:astra-bob 3.4s ease-in-out infinite}
+.astra-mascots.am-animated .am-eyes{animation:astra-blink 5.2s infinite;transform-box:fill-box;transform-origin:center}
+.astra-mascots.am-animated .am-spin{animation:astra-spin 7s linear infinite;transform-box:fill-box;transform-origin:center}
+.astra-mascots.am-animated .am-wave{animation:astra-wave 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom left}
+.astra-mascots.am-animated .am-scan{animation:astra-scan 2.8s ease-in-out infinite}
+.astra-mascots.am-animated .am-pulse{animation:astra-pulse 2.4s ease-in-out infinite}
+.astra-mascots.am-animated .am-walk{animation:astra-walk 1.5s ease-in-out infinite;transform-box:fill-box;transform-origin:top center}
+@keyframes astra-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes astra-blink{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.12)}}
+@keyframes astra-spin{to{transform:rotate(360deg)}}
+@keyframes astra-wave{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(12deg)}}
+@keyframes astra-scan{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(20px);opacity:1}}
+@keyframes astra-pulse{0%,100%{opacity:.4}50%{opacity:1}}
+@keyframes astra-walk{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@media(prefers-reduced-motion:reduce){.astra-mascots *{animation:none!important}}

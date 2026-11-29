@@ -1,0 +1,10 @@
+{
+  "version": "2026-11-29.1",
+  "verified_on": "2026-11-29",
+  "scope": "Catálogo educativo acotado de tres CVE. Versiones upstream; no resuelve parches de distribuciones ni prueba explotación.",
+  "advisories": [
+    {"cve":"CVE-2021-44228","ecosystem":"Maven","package":"org.apache.logging.log4j:log4j-core","severity":"Crítica","title":"Log4Shell en log4j-core","ranges":[["2.0b9","2.3.1"],["2.4","2.12.2"],["2.13.0","2.15.0"]],"source":"https://logging.apache.org/security.html","conditions":"Afecta log4j-core; log4j-api solo no basta. Confirmar uso de entradas no confiables y configuración de la aplicación.","action":"Confirmar dependencia y exposición; planear actualización a una versión mantenida compatible con el Java utilizado. Las versiones de la regla son primeras correcciones históricas para este CVE, no una recomendación de soporte actual."},
+    {"cve":"CVE-2022-3602","ecosystem":"upstream","package":"openssl","severity":"Alta","title":"Desbordamiento en verificación de certificados X.509","ranges":[["3.0.0","3.0.7"]],"source":"https://openssl-library.org/news/secadv/20221101.txt","conditions":"La afectación depende de la verificación de certificados y sus restricciones de nombres. Confirmar compilación, parches del proveedor y uso de TLS.","action":"Verificar con el proveedor una versión mantenida y probar compatibilidad. 3.0.7 es la primera corrección histórica de esta rama para el CVE; no acredita ausencia de otras vulnerabilidades."},
+    {"cve":"CVE-2023-41164","ecosystem":"PyPI","package":"django","severity":"Moderada","title":"Posible denegación de servicio en conversión de URI","ranges":[["3.2","3.2.21"],["4.1","4.1.11"],["4.2","4.2.5"]],"source":"https://www.djangoproject.com/weblog/2023/sep/04/security-releases/","conditions":"Confirmar si la aplicación utiliza uri_to_iri con entradas no confiables. El catálogo cubre solo las ramas 3.2, 4.1 y 4.2 citadas en el aviso.","action":"Revisar soporte vigente y actualizar en una prueba controlada. Los límites superiores indican correcciones históricas, no versiones recomendadas para producción en 2026."}
+  ]
+}

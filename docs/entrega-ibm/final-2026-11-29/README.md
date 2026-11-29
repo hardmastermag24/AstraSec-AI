@@ -1,19 +1,29 @@
 # AstraSec AI entrega final del 29 de noviembre de 2026
 
+Versión documental **2.3** · Aplicación **1.3.0**.
+
 [Probar la aplicación](https://astrasec-ai.streamlit.app/) · [Ver los videos dentro de la aplicación](https://astrasec-ai.streamlit.app/?section=Videos+y+entrega)
 
 Empieza con **Prueba guiada**, crea el informe y descarga el PDF. No necesitas cuenta ni archivos propios para probar el ejemplo ficticio.
 
-- [Documento final PDF de 8 páginas](Documentacion/AstraSec_AI_Entrega_Final_IBM.pdf)
+- [Documento final PDF de 9 páginas](Documentacion/AstraSec_AI_Entrega_Final_IBM.pdf)
 - [Documento Word editable](Documentacion/AstraSec_AI_Entrega_Final_IBM.docx)
 - [Presentación narrada de 2 min 41 s](Videos/AstraSec_Presentacion_IBM_2026.mp4)
 - [Prueba rápida de 57 s](Videos/AstraSec_Prueba_Rapida.mp4)
 - [Guía para participantes](Guia_para_probar.txt)
 - [Plantilla para observar pruebas con personas](Observacion_usuarios_plantilla.csv)
 - [Comprobante de conexión API con IBM Quantum](Evidencias/Conexion_IBM_Quantum.json)
-- [19 pruebas web](Evidencias/Pruebas_web_19.xml)
+- [41 pruebas web](Evidencias/Pruebas_web_41.xml)
 - [167 pruebas de laboratorio ejecutadas el 28 de noviembre](Evidencias/Pruebas_laboratorio_167_20261128.xml)
 - [Integridad de los archivos](SHA256.json)
+
+## Ejemplos y reportes de vulnerabilidades
+
+[Abrir el módulo](https://astrasec-ai.streamlit.app/?section=Vulnerabilidades). Incluye [cinco archivos de prueba y la base SQLite](Ejemplos/README.md), informes PDF y JSON de ejemplo en Informes_ejemplo, carga de inventarios JSON/CSV y reportes Trivy. El catálogo acotado contiene tres CVE reales con fuente oficial; señala posibles afectaciones por versión y conserva los hallazgos que faltan por contrastar. [Video de ejemplos y reportes de 1 min 3 s](Videos/AstraSec_Ejemplos_y_Reportes.mp4).
+
+## Logo mascotas y diseño adaptable
+
+La edición web 1.3.0 conserva el logo y las 16 mascotas del proyecto. [Archivos de identidad visual](Identidad_visual/README.md) y [registro de revisión responsive](Evidencias/Revision_responsive.json). En el menú, Identidad visual permite ocultar mascotas o pausar su animación; Cómo funciona muestra la colección completa. Se revisaron ventanas de 390, 768 y 1366 píxeles sin desbordamiento horizontal de la página.
 
 ## IBM Quantum
 

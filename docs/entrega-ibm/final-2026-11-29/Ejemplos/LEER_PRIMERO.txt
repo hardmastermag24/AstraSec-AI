@@ -1,0 +1,12 @@
+EJEMPLOS FICTICIOS CON CVE REALES
+
+Abre https://astrasec-ai.streamlit.app/?section=Vulnerabilidades
+Elige Cargar reporte y carga un JSON o CSV de este paquete.
+
+01: 3 posibles afectaciones por versión.
+02: 0 coincidencias para estos tres CVE; no significa equipo seguro ni software mantenido.
+03: el mismo inventario de 01, editable en CSV; se declara ficticio al cargarlo.
+04: 2 coincidencias; 1 CVE fuera del catálogo y 1 paquete del sistema operativo que requiere revisar parches del proveedor.
+05: plantilla vacía para agregar tus propios componentes.
+
+No se incluyen programas vulnerables ni exploits. Los reportes de ejemplo no provienen de un escaneo real. Para tus sistemas, usa reportes de herramientas autorizadas y confirma instalación, versión, parches y exposición. La base SQLite contiene solo tres avisos oficiales y se abre en modo lectura.

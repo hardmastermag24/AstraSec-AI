@@ -1,0 +1,12 @@
+{
+  "app_version": "1.3.0",
+  "checked_on": "2026-11-29",
+  "method": "Revisión en navegador con ventanas de prueba; misma versión de código que la publicación.",
+  "viewports": [
+    {"width":390,"height":844,"document_width":390,"page_horizontal_overflow":false,"logo_and_mascot_visible":true,"sidebar_collapsible":true,"controls_wrap":true},
+    {"width":768,"height":1024,"document_width":768,"page_horizontal_overflow":false,"logo_and_mascot_visible":true},
+    {"width":1366,"height":900,"document_width":1366,"page_horizontal_overflow":false,"gallery_mascots_loaded":16}
+  ],
+  "tables": "Las columnas se consultan mediante desplazamiento interno del componente.",
+  "limitation": "No constituye una prueba en todos los navegadores o dispositivos físicos."
+}

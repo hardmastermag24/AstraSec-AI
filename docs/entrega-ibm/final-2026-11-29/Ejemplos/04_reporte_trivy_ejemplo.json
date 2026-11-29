@@ -1,0 +1,52 @@
+{
+  "SchemaVersion": 2,
+  "synthetic": true,
+  "ArtifactName": "ejemplo-ficticio-sin-sistemas-reales",
+  "Results": [
+    {
+      "Target": "APP-DEMO-01",
+      "Class": "lang-pkgs",
+      "Type": "jar",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2021-44228",
+          "PkgName": "org.apache.logging.log4j:log4j-core",
+          "InstalledVersion": "2.14.1",
+          "Severity": "CRITICAL"
+        },
+        {
+          "VulnerabilityID": "CVE-2021-45046",
+          "PkgName": "org.apache.logging.log4j:log4j-core",
+          "InstalledVersion": "2.14.1",
+          "Severity": "CRITICAL"
+        }
+      ]
+    },
+    {
+      "Target": "WEB-DEMO-03",
+      "Class": "lang-pkgs",
+      "Type": "python-pkg",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2023-41164",
+          "PkgName": "Django",
+          "InstalledVersion": "4.2.4",
+          "Severity": "HIGH"
+        }
+      ]
+    },
+    {
+      "Target": "SO-DEMO-04",
+      "Class": "os-pkgs",
+      "Type": "ubuntu",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2022-3602",
+          "PkgName": "openssl",
+          "InstalledVersion": "3.0.2-0ubuntu1.20",
+          "Severity": "HIGH"
+        }
+      ]
+    }
+  ]
+}

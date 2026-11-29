@@ -1,18 +1,25 @@
 # AstraSec AI
 
-## Entrega final del 29 de noviembre de 2026
+## Entrega actual del 29 de noviembre de 2026
 
-**[Probar la aplicación](https://astrasec-ai.streamlit.app/)** · **[Ver videos](https://astrasec-ai.streamlit.app/?section=Videos+y+entrega)** · **[Documentación y descargas](docs/entrega-ibm/README.md)**
+**[Abrir la aplicación](https://astrasec-ai.streamlit.app/)** · **[Probar reportes y vulnerabilidades](https://astrasec-ai.streamlit.app/?section=Vulnerabilidades)** · **[Ver los tres videos](https://astrasec-ai.streamlit.app/?section=Videos+y+entrega)**
 
-- [Informe final PDF de 8 páginas](docs/entrega-ibm/final-2026-11-29/Documentacion/AstraSec_AI_Entrega_Final_IBM.pdf)
+Aplicación **1.3.0** · documentación **2.3** · **41 pruebas web aprobadas**.
+
+- [Documento profesional PDF de 9 páginas](docs/entrega-ibm/final-2026-11-29/Documentacion/AstraSec_AI_Entrega_Final_IBM.pdf)
 - [Word editable](docs/entrega-ibm/final-2026-11-29/Documentacion/AstraSec_AI_Entrega_Final_IBM.docx)
-- [Paquete completo con videos y evidencias](docs/entrega-ibm/AstraSec_AI_Entrega_IBM_Final_2026-11-29.zip)
+- [Paquete completo ZIP](https://raw.githubusercontent.com/hardmastermag24/AstraSec-AI/main/docs/entrega-ibm/AstraSec_AI_Entrega_IBM_Final_2026-11-29.zip)
+- [Índice de materiales y evidencias](docs/entrega-ibm/README.md)
 
-La portada abre una prueba guiada para personas sin conocimientos técnicos: ejemplo ficticio, tarea de seguimiento, informe PDF y comprobación de comprensión opcional. No exige cuenta ni archivos propios para probar el ejemplo.
+La web conserva el logo y las **16 mascotas** del proyecto. Se revisó en ventanas de móvil (390 px), tableta (768 px) y escritorio (1366 px), sin desbordamiento horizontal de la página. Las tablas tienen desplazamiento interno.
 
-**IBM Quantum:** conexión de lectura verificada desde la web el 29 de noviembre; consulta el trabajo existente en ibm_fez y permite descargar el comprobante. Los conteos son históricos; no envía trabajos nuevos a la QPU ni certifica seguridad poscuántica.
+**Prueba para cualquier persona:** ejemplo ficticio sin cuenta ni archivos propios, tarea de seguimiento, PDF y comprobación de comprensión opcional.
 
-**Validación:** 19 pruebas web aprobadas y recorrido comprobado en la dirección pública. La evaluación con participantes externos está preparada y sigue pendiente. El escalamiento empresarial se documenta como trabajo futuro por etapas.
+**Vulnerabilidades:** base SQLite de referencia con tres CVE reales y avisos oficiales de Log4j, OpenSSL y Django; cinco archivos de ejemplo, carga de inventarios JSON/CSV y reportes Trivy, edición de un componente y descarga PDF/JSON. Señala posible afectación por versión; no escanea equipos ni confirma explotación. Los hallazgos fuera del catálogo se conservan para contrastar. [Guía y formatos](web/examples/README.md).
+
+**IBM Quantum:** consulta autenticada de lectura verificada desde la aplicación para el experimento existente en ibm_fez. El comprobante es descargable. Los conteos son históricos y no se envían nuevos trabajos a la QPU.
+
+La evaluación con participantes externos sigue pendiente. El escalamiento empresarial se documenta por etapas y requiere validar controles de acceso, aislamiento y operación.
 
 ## Documentación ampliada del 28 de noviembre
 

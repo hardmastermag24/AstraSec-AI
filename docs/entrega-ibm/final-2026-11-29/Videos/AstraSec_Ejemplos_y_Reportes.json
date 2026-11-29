@@ -1,0 +1,34 @@
+{
+  "filename": "AstraSec_Ejemplos_y_Reportes.mp4",
+  "duration_seconds": 62.96,
+  "full_decode_ok": true,
+  "voice": "Piper es_MX-claude-high, voz sintética local",
+  "video": "Montaje de capturas reales y láminas",
+  "sha256": "f1830d333853321ae2c6321e8204afae248c6a58efa3d3230538e054d39c1678",
+  "timeline": [
+    {
+      "scene": "vuln_inicio",
+      "start": 0,
+      "duration": 13.88,
+      "text": "Ahora AstraSec permite probar reportes con vulnerabilidades reales. Los archivos son ficticios, pero los avisos de Log4j, OpenSSL y Django proceden de sus fabricantes."
+    },
+    {
+      "scene": "vuln_resultado",
+      "start": 13.88,
+      "duration": 16.84,
+      "text": "El inventario de ejemplo señala tres posibles afectaciones por versión. Cada resultado muestra el aviso oficial, lo que falta confirmar y el siguiente paso. La base es acotada: cero coincidencias no significa que un equipo sea seguro."
+    },
+    {
+      "scene": "vuln_trivy",
+      "start": 30.72,
+      "duration": 16.16,
+      "text": "Puedes cargar un reporte de Trivy o un inventario en JSON y CSV. Los paquetes de una distribución y los avisos fuera del catálogo quedan por contrastar. Después prepara el informe y descarga el PDF o el JSON."
+    },
+    {
+      "scene": "vuln_cierre",
+      "start": 46.879999999999995,
+      "duration": 16.08,
+      "text": "Abre Vulnerabilidades y prueba el ejemplo. Descarga los archivos para crear tus casos o escribe una versión en la pantalla. La herramienta revisa lo declarado en el reporte; no escanea tu computadora ni confirma explotación."
+    }
+  ]
+}

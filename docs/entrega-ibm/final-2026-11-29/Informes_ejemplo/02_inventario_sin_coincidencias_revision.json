@@ -1,0 +1,66 @@
+{
+  "format": "Inventario AstraSec",
+  "demo": true,
+  "synthetic_declared": true,
+  "reviewed_utc": "2026-11-29T17:12:24.347147+00:00",
+  "catalog": {
+    "version": "2026-11-29.1",
+    "verified_on": "2026-11-29",
+    "scope": "Catálogo educativo acotado de tres CVE. Versiones upstream; no resuelve parches de distribuciones ni prueba explotación."
+  },
+  "catalog_sha256": "55e540cadc45ea6f568a92495731a62841312aad88739e22af2b4ca105f70157",
+  "input_sha256": "e380417e5dd93d2355f5a653c97d38f10f1406a03b2e29980e7e9fd90f067cfe",
+  "components_or_claims": 3,
+  "possible_findings": 0,
+  "rows": [
+    {
+      "ecosystem": "Maven",
+      "package": "org.apache.logging.log4j:log4j-core",
+      "version": "2.15.0",
+      "asset": "APP-DEMO-01",
+      "source": "packages[0]",
+      "claimed_cve": null,
+      "cve": "No contrastado",
+      "severity": "Sin contrastar",
+      "status": "Sin coincidencia en este catálogo acotado",
+      "candidate": false,
+      "vendor_source": "",
+      "conditions": "No equivale a ausencia de vulnerabilidades. Revisar fabricante, versión, parches y cobertura del escáner.",
+      "next_step": "Contrastar con un catálogo actualizado y con el responsable técnico.",
+      "first_fixed_versions": ""
+    },
+    {
+      "ecosystem": "upstream",
+      "package": "openssl",
+      "version": "3.0.7",
+      "asset": "TLS-DEMO-02",
+      "source": "packages[1]",
+      "claimed_cve": null,
+      "cve": "No contrastado",
+      "severity": "Sin contrastar",
+      "status": "Sin coincidencia en este catálogo acotado",
+      "candidate": false,
+      "vendor_source": "",
+      "conditions": "No equivale a ausencia de vulnerabilidades. Revisar fabricante, versión, parches y cobertura del escáner.",
+      "next_step": "Contrastar con un catálogo actualizado y con el responsable técnico.",
+      "first_fixed_versions": ""
+    },
+    {
+      "ecosystem": "PyPI",
+      "package": "django",
+      "version": "4.2.5",
+      "asset": "WEB-DEMO-03",
+      "source": "packages[2]",
+      "claimed_cve": null,
+      "cve": "No contrastado",
+      "severity": "Sin contrastar",
+      "status": "Sin coincidencia en este catálogo acotado",
+      "candidate": false,
+      "vendor_source": "",
+      "conditions": "No equivale a ausencia de vulnerabilidades. Revisar fabricante, versión, parches y cobertura del escáner.",
+      "next_step": "Contrastar con un catálogo actualizado y con el responsable técnico.",
+      "first_fixed_versions": ""
+    }
+  ],
+  "limit": "Cruce de versiones declaradas con tres avisos oficiales. No comprueba instalación, explotación ni configuración. No escanea equipos y no certifica ausencia de vulnerabilidades."
+}
