@@ -95,18 +95,22 @@ def analyze_report(data,filename,demo=False):
     return {'format':kind,'demo':bool(demo),'synthetic_declared':declared_synthetic,'reviewed_utc':datetime.now(timezone.utc).isoformat(),'catalog':meta,'catalog_sha256':hashlib.sha256(DB.read_bytes()).hexdigest(),'input_sha256':hashlib.sha256(data).hexdigest(),'components_or_claims':len(records),'possible_findings':sum(r['candidate'] for r in out),'rows':out,'limit':'Cruce de versiones declaradas con tres avisos oficiales. No comprueba instalación, explotación ni configuración. No escanea equipos y no certifica ausencia de vulnerabilidades.'}
 
 def report_pdf(result):
-    from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer
+    from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer,KeepTogether
     from reportlab.lib.styles import getSampleStyleSheet
     buf=io.BytesIO();styles=getSampleStyleSheet();story=[]
     def add(style,s):story.extend([Paragraph(escape(str(s)),styles[style]),Spacer(1,8)])
     add('Title','AstraSec AI');add('Heading2','Revisión de vulnerabilidades declaradas')
     add('BodyText','Ejemplo ficticio basado en avisos CVE reales.' if result['demo'] or result['synthetic_declared'] else 'Informe cargado por el operador. Procedencia no autenticada.')
-    for k in ['reviewed_utc','format','components_or_claims','possible_findings']:add('BodyText',f'{k}: {result[k]}')
+    for label,key in [('Fecha UTC','reviewed_utc'),('Formato de entrada','format'),('Registros revisados','components_or_claims'),('Posibles afectaciones por versión','possible_findings')]:add('BodyText',f'{label}: {result[key]}')
     add('BodyText',result['limit'])
     for row in result['rows']:
+        first=len(story)
         add('Heading3',f"{row['cve']} · {row['asset']} · {row['package']} {row['version']}")
         for label,key in [('Estado','status'),('Prioridad del aviso','severity'),('Fuente del archivo','source'),('Condiciones por confirmar','conditions'),('Siguiente paso','next_step'),('Aviso oficial','vendor_source'),('Primeras correcciones históricas','first_fixed_versions')]:
             if row[key]:add('BodyText',label+': '+row[key])
+        group=story[first:];del story[first:];story.append(KeepTogether(group))
     add('BodyText','Catálogo: '+result['catalog']['version']);add('BodyText','SHA-256 catálogo: '+result['catalog_sha256']);add('BodyText','SHA-256 entrada: '+result['input_sha256'])
-    SimpleDocTemplate(buf,title='AstraSec AI - revisión de vulnerabilidades').build(story)
+    def footer(canvas,doc):
+        canvas.saveState();canvas.setFont('Helvetica',9);canvas.drawRightString(doc.pagesize[0]-72,36,f'AstraSec AI | Página {doc.page}');canvas.restoreState()
+    SimpleDocTemplate(buf,title='AstraSec AI - revisión de vulnerabilidades').build(story,onFirstPage=footer,onLaterPages=footer)
     return buf.getvalue()

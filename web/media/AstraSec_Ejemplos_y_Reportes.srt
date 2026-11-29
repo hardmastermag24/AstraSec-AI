@@ -1,0 +1,43 @@
+1
+00:00:00,249 --> 00:00:05,056
+Ahora AstraSec permite probar reportes con vulnerabilidades reales.
+
+2
+00:00:05,276 --> 00:00:13,240
+Los archivos son ficticios, pero los avisos de Log4j, OpenSSL y Django proceden de sus fabricantes.
+
+3
+00:00:14,129 --> 00:00:18,530
+El inventario de ejemplo señala tres posibles afectaciones por versión.
+
+4
+00:00:18,750 --> 00:00:24,439
+Cada resultado muestra el aviso oficial, lo que falta confirmar y el siguiente paso.
+
+5
+00:00:24,659 --> 00:00:30,092
+La base es acotada: cero coincidencias no significa que un equipo sea seguro.
+
+6
+00:00:30,969 --> 00:00:35,997
+Puedes cargar un reporte de Trivy o un inventario en JSON y CSV.
+
+7
+00:00:36,217 --> 00:00:41,534
+Los paquetes de una distribución y los avisos fuera del catálogo quedan por contrastar.
+
+8
+00:00:41,754 --> 00:00:46,259
+Después prepara el informe y descarga el PDF o el JSON.
+
+9
+00:00:47,129 --> 00:00:50,020
+Abre Vulnerabilidades y prueba el ejemplo.
+
+10
+00:00:50,240 --> 00:00:55,407
+Descarga los archivos para crear tus casos o escribe una versión en la pantalla.
+
+11
+00:00:55,627 --> 00:01:02,314
+La herramienta revisa lo declarado en el reporte; no escanea tu computadora ni confirma explotación.

@@ -2,11 +2,16 @@
 
 Aplicación pública: https://astrasec-ai.streamlit.app/
 
-Versión 1.2.0. La portada abre una prueba guiada para personas sin conocimientos
+Versión 1.3.0. La portada abre una prueba guiada para personas sin conocimientos
 técnicos: ejemplo ficticio, tarea de seguimiento, informe PDF y comprobación
 opcional de dos preguntas. Cada persona puede descargar su autoinforme de
 comprensión, tiempo de sesión y facilidad; no se publica ni se agrega a una base.
 No equivale a una validación con participantes externos.
+
+La identidad visual reutiliza el logo del proyecto y sus 16 mascotas. Hay un
+acompañante por sección, controles de visibilidad y animación y una galería en
+Cómo funciona. Se revisó el diseño en 390 × 844, 768 × 1024 y 1366 × 900 píxeles,
+sin desbordamiento horizontal de la página. Las tablas se desplazan internamente.
 
 Ejecutar:
 

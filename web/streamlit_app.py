@@ -6,18 +6,23 @@ import streamlit as st
 from review import PROFILES,analyze,demo_zip,pdf_report
 from guided import ANSWERS,comprehension_receipt
 from quantum_live import verify_job,configuration_ready,QuantumConnectionError
+from branding import ROOT as BRAND,render_header,render_gallery
 
-st.set_page_config(page_title='AstraSec AI',page_icon=':material/shield:',layout='centered')
+st.set_page_config(page_title='AstraSec AI',page_icon=':material/shield:',layout='centered',initial_sidebar_state='auto')
+st.logo(str(BRAND/'astrasec-logo.svg'),size='large',icon_image=str(BRAND/'astrasec-mark.svg'),link='https://astrasec-ai.streamlit.app/')
 for key,value in {'result':None,'step':1,'upload_nonce':0}.items():
     if key not in st.session_state:st.session_state[key]=value
 with st.sidebar:
-    st.title('AstraSec AI')
     section=st.radio('Abrir',['Prueba guiada','Vulnerabilidades','Revisar un equipo','IBM Quantum','Videos y entrega','Cómo funciona'],key='section',bind='query-params')
-    st.caption('Edición web · 1.2.0')
+    st.caption('Edición web · 1.3.0')
+    with st.expander('Identidad visual'):
+        show_mascots=st.toggle('Mostrar mascotas',value=True,key='show_mascots')
+        animate_mascots=st.toggle('Animar mascotas',value=True,key='animate_mascots',disabled=not show_mascots)
     st.link_button('Código del proyecto','https://github.com/hardmastermag24/AstraSec-AI')
+render_header(section,show_mascots,animate_mascots)
 
 if section=='Prueba guiada':
-    st.title('Entiende qué revisar antes de cambiar la seguridad')
+    st.title('Comprueba qué revisar en tus equipos')
     st.write('Prueba AstraSec sin conocimientos técnicos, sin cuenta y sin subir archivos. En unos minutos obtendrás un informe de ejemplo.')
     st.caption('1 Prueba un caso  →  2 Elige el siguiente paso  →  3 Descarga tu informe')
     with st.container(border=True):
@@ -112,8 +117,9 @@ elif section=='IBM Quantum':
 elif section=='Videos y entrega':
     st.title('Conoce el proyecto y pruébalo')
     st.write('Elige una explicación breve o la presentación completa. Después abre Prueba guiada para hacer el recorrido tú mismo.')
-    selection=st.segmented_control('Video',['Prueba rápida · 57 s','Presentación · 2 min 41 s'],default='Prueba rápida · 57 s')
-    name='AstraSec_Prueba_Rapida' if selection=='Prueba rápida · 57 s' else 'AstraSec_Presentacion_IBM_2026'
+    videos={'Prueba rápida · 57 s':'AstraSec_Prueba_Rapida','Presentación · 2 min 41 s':'AstraSec_Presentacion_IBM_2026','Ejemplos y reportes · 1 min 3 s':'AstraSec_Ejemplos_y_Reportes'}
+    selection=st.segmented_control('Video',list(videos),default='Prueba rápida · 57 s',wrap=True)
+    name=videos.get(selection,'AstraSec_Prueba_Rapida')
     media=Path(__file__).parent/'media'
     st.video(media/(name+'.mp4'),subtitles=media/(name+'.srt'),alt='Recorrido narrado en español por AstraSec y su conexión de lectura con IBM Quantum')
     st.caption('Narración sintética local. Montaje con capturas reales; la apertura conceptual de la presentación se creó con Google Flow.')
@@ -129,6 +135,7 @@ elif section=='Cómo funciona':
     st.write('El botón Borrar revisión limpia los datos de esta sesión. Conserva el informe descargado si quieres retomar el trabajo después.')
     st.subheader('Qué hace la IA')
     st.write('La edición web realiza comprobaciones deterministas. El planificador IBM y los expedientes privados siguen en la edición de laboratorio; no se simula una nueva respuesta de IA en esta web.')
+    if show_mascots:render_gallery(animate_mascots)
 else:
     st.title('Revisa tu evidencia criptográfica')
     st.write('Elige un equipo, revisa qué encontramos y descarga un informe con el siguiente paso.')

@@ -9,10 +9,10 @@ def set_review(data,name,demo=False):
     st.session_state.pop('vuln_pdf',None)
     st.session_state.vuln_result=analyze_report(data,name,demo=demo)
 
-st.title('Revisa versiones y reportes de vulnerabilidades')
+st.title('Revisa un reporte de vulnerabilidades')
 st.write('Carga un inventario o un reporte Trivy. Lo contrastamos con tres avisos oficiales y dejamos claro qué debe confirmar el responsable.')
 st.caption('1 Elige la evidencia → 2 Revisa coincidencias y límites → 3 Descarga el informe')
-mode=st.segmented_control('Cómo empezar',['Probar ejemplo','Cargar reporte','Escribir componente'],default='Probar ejemplo',key='vuln_mode')
+mode=st.segmented_control('Cómo empezar',['Probar ejemplo','Cargar reporte','Escribir componente'],default='Probar ejemplo',key='vuln_mode',wrap=True)
 if mode=='Probar ejemplo':
     options={'Inventario con 3 coincidencias':'01_inventario_con_coincidencias.json','Primeras correcciones históricas · 0 coincidencias':'02_inventario_sin_coincidencias.json','CSV editable · 3 coincidencias':'03_inventario_editable.csv','Reporte Trivy · 2 coincidencias y 2 por contrastar':'04_reporte_trivy_ejemplo.json'}
     choice=st.selectbox('Ejemplo ficticio',list(options),key='vuln_example')
