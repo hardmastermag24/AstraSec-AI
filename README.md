@@ -1,6 +1,20 @@
 # AstraSec AI
 
-## Evaluación del programa IBM
+## Entrega final del 29 de noviembre de 2026
+
+**[Probar la aplicación](https://astrasec-ai.streamlit.app/)** · **[Ver videos](https://astrasec-ai.streamlit.app/?section=Videos+y+entrega)** · **[Documentación y descargas](docs/entrega-ibm/README.md)**
+
+- [Informe final PDF de 8 páginas](docs/entrega-ibm/final-2026-11-29/Documentacion/AstraSec_AI_Entrega_Final_IBM.pdf)
+- [Word editable](docs/entrega-ibm/final-2026-11-29/Documentacion/AstraSec_AI_Entrega_Final_IBM.docx)
+- [Paquete completo con videos y evidencias](docs/entrega-ibm/AstraSec_AI_Entrega_IBM_Final_2026-11-29.zip)
+
+La portada abre una prueba guiada para personas sin conocimientos técnicos: ejemplo ficticio, tarea de seguimiento, informe PDF y comprobación de comprensión opcional. No exige cuenta ni archivos propios para probar el ejemplo.
+
+**IBM Quantum:** conexión de lectura verificada desde la web el 29 de noviembre; consulta el trabajo existente en ibm_fez y permite descargar el comprobante. Los conteos son históricos; no envía trabajos nuevos a la QPU ni certifica seguridad poscuántica.
+
+**Validación:** 19 pruebas web aprobadas y recorrido comprobado en la dirección pública. La evaluación con participantes externos está preparada y sigue pendiente. El escalamiento empresarial se documenta como trabajo futuro por etapas.
+
+## Documentación ampliada del 28 de noviembre
 
 **[Probar la aplicación pública](https://astrasec-ai.streamlit.app/)** · **[Documentación final y descargas](docs/entrega-ibm/README.md)**
 

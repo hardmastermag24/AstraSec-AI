@@ -12,7 +12,7 @@ for key,value in {'result':None,'step':1,'upload_nonce':0}.items():
     if key not in st.session_state:st.session_state[key]=value
 with st.sidebar:
     st.title('AstraSec AI')
-    section=st.radio('Abrir',['Prueba guiada','Revisar un equipo','IBM Quantum','Cómo funciona'],key='section',bind='query-params')
+    section=st.radio('Abrir',['Prueba guiada','Revisar un equipo','IBM Quantum','Videos y entrega','Cómo funciona'],key='section',bind='query-params')
     st.caption('Edición web · 1.1.0')
     st.link_button('Código del proyecto','https://github.com/hardmastermag24/AstraSec-AI')
 
@@ -106,6 +106,17 @@ elif section=='IBM Quantum':
         st.write('Primera prueba Bell: '+q['first_job']+' · 958 coincidencias de 1024 mediciones.')
         st.write('Resumen contrastado con los archivos y hashes locales del proyecto el 28 de noviembre de 2026. Se omiten identificadores de la cuenta y enlaces privados.')
     st.download_button('Descargar resultados JSON',json.dumps(q,ensure_ascii=False,indent=2),file_name='AstraSec_resultados_quantum.json',mime='application/json')
+elif section=='Videos y entrega':
+    st.title('Conoce el proyecto y pruébalo')
+    st.write('Elige una explicación breve o la presentación completa. Después abre Prueba guiada para hacer el recorrido tú mismo.')
+    selection=st.segmented_control('Video',['Prueba rápida · 57 s','Presentación · 2 min 41 s'],default='Prueba rápida · 57 s')
+    name='AstraSec_Prueba_Rapida' if selection=='Prueba rápida · 57 s' else 'AstraSec_Presentacion_IBM_2026'
+    media=Path(__file__).parent/'media'
+    st.video(media/(name+'.mp4'),subtitles=media/(name+'.srt'),alt='Recorrido narrado en español por AstraSec y su conexión de lectura con IBM Quantum')
+    st.caption('Narración sintética local. Montaje con capturas reales; la apertura conceptual de la presentación se creó con Google Flow.')
+    base='https://raw.githubusercontent.com/hardmastermag24/AstraSec-AI/main/docs/entrega-ibm/final-2026-11-29/'
+    st.link_button('Descargar documentación final PDF',base+'Documentacion/AstraSec_AI_Entrega_Final_IBM.pdf',type='primary')
+    st.link_button('Ver todos los materiales','https://github.com/hardmastermag24/AstraSec-AI/tree/main/docs/entrega-ibm')
 elif section=='Cómo funciona':
     st.title('De la evidencia al siguiente paso')
     for title,text in [('1 · Elige','Prueba un ejemplo ficticio o carga una captura AstraSec de un equipo autorizado.'),('2 · Revisa','Comprobamos los archivos contra su manifiesto y mostramos capacidades con su fuente.'),('3 · Decide y descarga','Registra el responsable y la decisión. Descarga el informe para dar seguimiento.')]:

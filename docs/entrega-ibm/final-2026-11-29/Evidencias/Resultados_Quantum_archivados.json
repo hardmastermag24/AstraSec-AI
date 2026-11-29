@@ -1,0 +1,27 @@
+{
+  "backend": "ibm_fez",
+  "status": "Completed",
+  "observed_utc": "2026-11-09T03:38:20.419090+00:00",
+  "shots": 1024,
+  "comparison_job": "dboa3nk4148s73926edg",
+  "first_job": "dbnvijdt7fqc73ak9u10",
+  "bell_counts": {
+    "00": 529,
+    "01": 15,
+    "10": 31,
+    "11": 449
+  },
+  "control_counts": {
+    "00": 229,
+    "01": 268,
+    "10": 243,
+    "11": 284
+  },
+  "bell_equal": 978,
+  "control_equal": 513,
+  "verified_local": "2026-11-28",
+  "limitations": [
+    "Una sola base no certifica entrelazamiento.",
+    "No certifica seguridad poscuántica ni rompe RSA."
+  ]
+}

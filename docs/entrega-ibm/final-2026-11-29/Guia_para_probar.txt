@@ -1,0 +1,12 @@
+PRUEBA ASTRASEC AI
+
+https://astrasec-ai.streamlit.app/
+
+1. Pulsa Empezar prueba guiada.
+2. Lee el resultado y elige un siguiente paso.
+3. Pulsa Crear mi informe de ejemplo y descarga el PDF.
+4. Opcionalmente responde las dos preguntas y descarga tu comprobación.
+
+Es un caso ficticio; no revisa tu computadora. No necesitas cuenta ni archivos propios. Si la aplicación está dormida, pulsa el botón para reactivarla y espera.
+
+IBM Quantum: abre esa sección y pulsa Comprobar conexión. Consulta el estado de un trabajo existente; los conteos de Bell y control son históricos. No envía trabajos nuevos.

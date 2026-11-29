@@ -80,6 +80,8 @@ def test_guided_flow_reports_actual_comprehension_and_isolates_sessions():
     other=AppTest.from_file(str(WEB/'streamlit_app.py')).run()
     assert 'guided_receipt' not in other.session_state
     assert not app.exception
+    app.sidebar.radio[0].set_value('Videos y entrega').run()
+    assert not app.exception and len(app.get('video'))==1
 
 
 def test_quantum_connection_is_read_only_and_sanitizes_return():

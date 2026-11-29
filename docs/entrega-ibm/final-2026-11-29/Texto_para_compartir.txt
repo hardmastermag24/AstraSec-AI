@@ -1,0 +1,4 @@
+Prueba AstraSec AI aquí: https://astrasec-ai.streamlit.app/
+Pulsa Empezar prueba guiada, crea tu informe de ejemplo y descarga el PDF. No necesitas saber de ciberseguridad, crear cuenta ni subir archivos. Al terminar, puedes responder dos preguntas para comprobar qué entendiste.
+
+Materiales y videos: https://github.com/hardmastermag24/AstraSec-AI/tree/main/docs/entrega-ibm

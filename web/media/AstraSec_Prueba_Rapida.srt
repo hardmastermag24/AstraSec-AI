@@ -1,0 +1,51 @@
+1
+00:00:00,249 --> 00:00:03,477
+¿Quieres probar AstraSec sin saber de ciberseguridad?
+
+2
+00:00:03,697 --> 00:00:07,076
+Abre el enlace y pulsa empezar prueba guiada.
+
+3
+00:00:07,296 --> 00:00:11,278
+Usarás un caso ficticio, sin cuenta y sin subir archivos.
+
+4
+00:00:12,169 --> 00:00:15,560
+Verás qué capacidades aparecen y qué falta confirmar.
+
+5
+00:00:15,780 --> 00:00:21,457
+El siguiente paso es preguntar al responsable cómo se usan antes de cambiar un servicio.
+
+6
+00:00:22,329 --> 00:00:26,172
+Crea tu informe de ejemplo y descarga el PDF.
+
+7
+00:00:26,392 --> 00:00:30,491
+Después puedes responder dos preguntas para comprobar lo que entendiste.
+
+8
+00:00:31,369 --> 00:00:36,873
+En IBM Quantum puedes comprobar la conexión actual y descargar el comprobante.
+
+9
+00:00:37,093 --> 00:00:42,038
+La consulta es de lectura; los resultados del experimento son históricos.
+
+10
+00:00:42,258 --> 00:00:44,824
+No son una certificación de seguridad.
+
+11
+00:00:45,729 --> 00:00:48,887
+Entra a astrasec ai punto streamlit punto app.
+
+12
+00:00:49,107 --> 00:00:52,776
+Prueba el recorrido y comparte tu comprobación.
+
+13
+00:00:52,996 --> 00:00:56,526
+Así podremos medir qué tan fácil resulta entenderlo.

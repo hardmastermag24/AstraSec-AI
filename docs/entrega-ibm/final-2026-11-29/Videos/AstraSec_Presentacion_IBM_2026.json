@@ -1,0 +1,58 @@
+{
+  "filename": "AstraSec_Presentacion_IBM_2026.mp4",
+  "duration_seconds": 160.6,
+  "full_decode_ok": true,
+  "voice": "Piper es_MX-claude-high, voz sintética local",
+  "video": "Montaje de capturas reales, láminas y apertura conceptual Flow de 8 s",
+  "sha256": "925161894dc02363f1d86385f9d618423a7f351d9ce8731151ae868589b08106",
+  "timeline": [
+    {
+      "scene": "problema",
+      "start": 8,
+      "duration": 11.24,
+      "text": "Antes de cambiar la seguridad de una empresa, necesitamos saber qué hay, con qué evidencia contamos y quién decide. AstraSec ayuda a ordenar esa revisión."
+    },
+    {
+      "scene": "inicio",
+      "start": 19.240000000000002,
+      "duration": 15.44,
+      "text": "Cualquier persona puede empezar desde la prueba guiada. No necesita cuenta ni conocimientos de criptografía. Pulsa empezar y recorre un caso ficticio de una pequeña empresa, sin subir archivos ni modificar equipos."
+    },
+    {
+      "scene": "resultado",
+      "start": 34.68,
+      "duration": 17.88,
+      "text": "La aplicación comprueba que los archivos coincidan con su manifiesto y muestra las capacidades encontradas. Lo explica con una idea sencilla: que una tecnología esté disponible no significa que un servicio la esté usando. El responsable debe confirmarlo."
+    },
+    {
+      "scene": "informe",
+      "start": 52.56,
+      "duration": 15.44,
+      "text": "Después eliges el siguiente paso y creas un informe de ejemplo. El documento deja la tarea, sus fuentes y los límites de la revisión. Así otra persona puede entender qué falta por comprobar y dar seguimiento."
+    },
+    {
+      "scene": "comprension",
+      "start": 68.0,
+      "duration": 16.16,
+      "text": "Para comprobar la claridad del recorrido, añadimos dos preguntas y una valoración. Cada participante puede descargar su propio resultado. Es un autoinforme de esa sesión; todavía no es una validación independiente con usuarios."
+    },
+    {
+      "scene": "quantum",
+      "start": 84.16,
+      "duration": 36.28,
+      "text": "También hay trabajo real en IBM Quantum. El experimento en el equipo ibm fez registró mil veinticuatro mediciones. El par Bell tuvo novecientas setenta y ocho coincidencias; el control, quinientas trece. Hoy verificamos la conexión desde la aplicación pública: IBM respondió que el trabajo está completado. Puedes descargar el comprobante. La consulta es de lectura y no envía trabajos nuevos. Los conteos son históricos. Esto no rompe RSA ni certifica seguridad poscuántica."
+    },
+    {
+      "scene": "futuro",
+      "start": 120.44,
+      "duration": 25.16,
+      "text": "Para crecer, proponemos empezar con un piloto privado: medir comprensión, tiempo de revisión y tareas completadas. Después incorporar identidad, separación entre organizaciones, procesamiento en cola y auditoría. Son etapas futuras sujetas a validación. La aportación es ayudar a personas y equipos a tomar decisiones de seguridad con evidencia y supervisión humana."
+    },
+    {
+      "scene": "cierre",
+      "start": 145.6,
+      "duration": 15.0,
+      "text": "La demostración y la documentación están disponibles públicamente. Abre el enlace, empieza la prueba guiada y descarga el informe. Soy Miguel Ángel González Rodríguez, y este es AstraSec AI."
+    }
+  ]
+}

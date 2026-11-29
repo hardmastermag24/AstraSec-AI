@@ -1,0 +1,40 @@
+{
+  "filename": "AstraSec_Prueba_Rapida.mp4",
+  "duration_seconds": 57.16,
+  "full_decode_ok": true,
+  "voice": "Piper es_MX-claude-high, voz sintética local",
+  "video": "Montaje de capturas reales y láminas",
+  "sha256": "b4ce104536faa63dde60c92ac4d26b798b807fcf3f9f49e5633513eec0859ef2",
+  "timeline": [
+    {
+      "scene": "inicio",
+      "start": 0,
+      "duration": 11.92,
+      "text": "¿Quieres probar AstraSec sin saber de ciberseguridad? Abre el enlace y pulsa empezar prueba guiada. Usarás un caso ficticio, sin cuenta y sin subir archivos."
+    },
+    {
+      "scene": "resultado",
+      "start": 11.92,
+      "duration": 10.16,
+      "text": "Verás qué capacidades aparecen y qué falta confirmar. El siguiente paso es preguntar al responsable cómo se usan antes de cambiar un servicio."
+    },
+    {
+      "scene": "informe",
+      "start": 22.08,
+      "duration": 9.04,
+      "text": "Crea tu informe de ejemplo y descarga el PDF. Después puedes responder dos preguntas para comprobar lo que entendiste."
+    },
+    {
+      "scene": "quantum",
+      "start": 31.119999999999997,
+      "duration": 14.36,
+      "text": "En IBM Quantum puedes comprobar la conexión actual y descargar el comprobante. La consulta es de lectura; los resultados del experimento son históricos. No son una certificación de seguridad."
+    },
+    {
+      "scene": "cierre",
+      "start": 45.48,
+      "duration": 11.68,
+      "text": "Entra a astrasec ai punto streamlit punto app. Prueba el recorrido y comparte tu comprobación. Así podremos medir qué tan fácil resulta entenderlo."
+    }
+  ]
+}
